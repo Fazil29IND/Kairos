@@ -4,6 +4,6 @@ onnxruntime==1.31.1
 tokenizers==0.22.2
 faster-whisper==1.2.1
 ctranslate2==4.9.4
-av==16.0.1
+av==19.1.0
 # Install llama-cpp-python==0.3.18 separately as shown in the guide.
 
