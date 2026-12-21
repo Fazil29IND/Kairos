@@ -23,7 +23,10 @@ Push-Location -LiteralPath $homeDir
 try{
  $runRoot=Join-Path $homeDir "runs"
  $null=New-Item -ItemType Directory -Path $runRoot -Force
- $env:PYTHONPATH=(Join-Path $homeDir "runtime")+";"+(Join-Path $homeDir "src")+";"+(Join-Path $homeDir "src\cli")
+ $runtimeDir=Join-Path $homeDir "runtime"
+ $pyPaths=@((Join-Path $homeDir "src"),(Join-Path $homeDir "src\cli"))
+ if(Test-Path -LiteralPath $runtimeDir){$pyPaths=@($runtimeDir)+$pyPaths}
+ $env:PYTHONPATH=($pyPaths -join ";")
  $env:PYTHONDONTWRITEBYTECODE="1"
  $env:PYTHONUTF8="1"
  $env:HF_HUB_OFFLINE="1"
@@ -35,7 +38,7 @@ try{
  $env:WS_MODELS=Join-Path $homeDir "models"
  if(!$OutputPath){$OutputPath=Join-Path $runRoot ($Action+"-"+(Get-Date -Format "yyyyMMdd-HHmmss-fff"))}
  if($Action -in @("prepare","score","clear","calibrate","compare","blend","real-cohort","q7","injection","l6","manifest","trace","queue","receive","live-blend","calibration-pair","acceptance","week-check","cards","ai-total") -and !$InputPath){
-  throw "Set -InputPath as described in README.md and docs\Workflow.md"
+  throw "Set -InputPath as described in README.md and PROJECT_EXPLANATION.md"
  }
  if($Action -in @("calibrate","compare","live-blend","calibration-pair") -and !$Ballots){
   throw "Set -Ballots to the ballot folder or the candidate report for comparison"
@@ -58,8 +61,18 @@ try{
   "acceptance" {python src\cli\acceptance.py $OutputPath --existing $InputPath}
   "acceptance-live" {python src\cli\acceptance.py $OutputPath}
   "week-check" {python src\cli\operations.py week-check $InputPath $OutputPath --tolerance $Tolerance}
-  "status"      {python src\cli\check_install.py}
-  "audit"       {python -B tools\final_check.py}
+  "status"      {
+   if(!(Test-Path -LiteralPath (Join-Path $homeDir "files.sha256"))){
+    throw "Full local installation manifest (files.sha256) not found. On a GitHub clone, run 'python -B tools/check_repo.py' and '.\Kairos.ps1 test'."
+   }
+   python src\cli\check_install.py
+  }
+  "audit"       {
+   if(!(Test-Path -LiteralPath (Join-Path $homeDir "runs\final-check\inventory.json"))){
+    throw "Local delivery inventory (runs/final-check/inventory.json) not found. On a GitHub clone, run 'python -B tools/check_repo.py'."
+   }
+   python -B tools\final_check.py
+  }
   "test"        {python -m unittest discover -s tests -v}
   "verify"      {$env:WS_MODELS=$null; python src\cli\run_notebook.py}
   "live"        {python src\cli\run_notebook.py}

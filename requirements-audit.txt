@@ -1,0 +1,4 @@
+# Optional dependency used only by tools/final_check.py for local PDF/PNG rendering checks.
+# Node.js is also required by tools/final_check.py for embedded HTML JS syntax checks.
+-r requirements.txt
+pymupdf==2.0

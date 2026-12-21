@@ -1,0 +1,25 @@
+name: Feature request
+description: Propose an enhancement to WS7/WS8 tooling, documentation, or verification.
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem or motivation
+      description: What workflow, check, or evaluation gap does this address?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed design
+      description: Note whether this affects Tier 1 frozen files (src/engine/, archive/, data/pilot_fixture/) or Tier 2 checksummed files.
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Verification criteria
+      description: What tests, replay checks, or audit guarantees should confirm completion?
+    validations:
+      required: false

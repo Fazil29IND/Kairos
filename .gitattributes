@@ -1,2 +1,40 @@
-# Preserve recorded evidence and frozen source bytes across platforms.
-* -text
+# Preserve exact SHA-256 locked bytes across platforms (Windows/Linux/macOS).
+# Tier 1: Cryptographically frozen baseline (pilot.lock.json, quality.lock.json, original.lock.json).
+archive/**                  -text linguist-vendored
+data/pilot_fixture/**       -text
+src/engine/**               -text
+src/cli/validate_cohort.py  -text
+
+# Tier 2: Review-snapshot locked implementation (runs/final-verification/checksums.json).
+src/ws78/**                 -text
+src/cli/**                  -text
+tests/**                    -text
+forms/**                    -text
+notebooks/**                -text linguist-generated=false
+
+# Tier 3: Mutable text files — consistent line endings across platforms.
+*.md                        text eol=lf
+*.yml                       text eol=lf
+*.yaml                      text eol=lf
+*.toml                      text eol=lf
+*.txt                       text eol=lf
+.editorconfig               text eol=lf
+.gitignore                  text eol=lf
+.gitattributes              text eol=lf
+CODEOWNERS                  text eol=lf
+templates/*.json            text eol=lf
+tools/*.py                  text eol=lf
+*.ps1                       text eol=crlf
+
+# GitHub language & diff metadata.
+PROJECT_EXPLANATION.md      text eol=lf linguist-documentation
+docs/*.pdf                  binary linguist-documentation
+
+# Binary assets (local or tracked).
+*.pdf                       binary
+*.wav                       binary
+*.zip                       binary
+*.png                       binary
+*.onnx                      binary
+*.gguf                      binary
+*.bin                       binary

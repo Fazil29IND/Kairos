@@ -1,4 +1,9 @@
-"""Rebuild the four-file management package for this recorded review."""
+"""Rebuild the four-file management package for this recorded review.
+
+Requires local-only run artifacts under ``runs/final-verification/`` and
+``runs/diagnosis/`` (excluded from Git) and the archived historical review note
+``docs/WS78_Automated_Review.md`` (preserved in tag ``v0.1.0-pilot-baseline``).
+"""
 from pathlib import Path
 import csv
 import hashlib
@@ -22,6 +27,12 @@ def require(ok, message):
 
 
 def build():
+    for req in (RESULT / "checksums.json", BASE / "runs/diagnosis/report.py", BASE / "runs/diagnosis/brief.py"):
+        require(req.is_file(), f"Local-only review asset missing: {req.relative_to(BASE)}. "
+                "This packager runs on the full local installation, not a clean GitHub clone.")
+    report_md = BASE / "docs/WS78_Automated_Review.md"
+    require(report_md.is_file(), "Historical docs/WS78_Automated_Review.md not present. "
+            "Restore it temporarily from git tag v0.1.0-pilot-baseline before rebuilding the ZIP.")
     checks = load("checksums.json")
     for section, folder in (("implementation", BASE), ("artifacts", RESULT), ("inputs", RESULT / "inputs")):
         for name, expected in checks[section].items():

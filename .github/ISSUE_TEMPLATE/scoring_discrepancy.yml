@@ -1,0 +1,41 @@
+name: Scoring or evidence discrepancy
+description: Report an unexpected score, role classification, disagreement flag, or rubric mapping using synthetic evidence.
+labels: ["scoring", "needs-triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use this form for **synthetic or public test cases only**. Do not paste confidential judge ballots or unanonymized team material.
+  - type: dropdown
+    id: reader
+    attributes:
+      label: Reader / path affected
+      options:
+        - Frozen pilot (src/engine/reader.py)
+        - Operational reader (src/ws78/evidence_roles.py — evidence-roles-v3)
+        - Paired reader (src/ws78/paired.py)
+        - Aggregation / calibration (aggregation.py / event.py / panel.py)
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Synthetic evidence & observed output
+      description: Quote the synthetic passages, linked observations, model medians, flags, and rubric expectations.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior & policy basis
+      description: Explain which rubric anchor, claim relation, or safeguard should apply.
+    validations:
+      required: true
+  - type: checkboxes
+    id: safety
+    attributes:
+      label: Safety confirmation
+      options:
+        - label: I confirmed this example is synthetic/anonymized and contains no real ballots or private data.
+          required: true

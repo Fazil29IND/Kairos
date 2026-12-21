@@ -1,4 +1,9 @@
-"""Read-only review of the delivered Kairos tree. Never executes submissions."""
+"""Read-only review of the complete local Kairos installation. Never executes submissions.
+
+Requires local-only assets excluded from Git (runtime/, models/, runs/, files.sha256,
+runs/final-check/inventory.json) plus PyMuPDF, Node.js, and Windows PowerShell.
+On a clean GitHub clone, run ``python -B tools/check_repo.py`` instead.
+"""
 from __future__ import annotations
 from collections import Counter
 from pathlib import Path

@@ -1,27 +1,44 @@
-# Local inference assets and generated evidence
+# Local inference assets, vendored runtime, and generated run directories
 /models/
 /runtime/
 /runs/
 /.venv/
 /files.sha256
+
+# Private specifications, confidential event inputs, and generated bundles
 /Hackathon Evaluation Engine Plan.pdf
 /Kairos_Scoring_Review.zip
+/inputs/
+/gold/
 /HOW_TO_USE.local.md
-# Python and notebooks
+*.download
+*.pending
+
+# Python, packaging, and notebooks
 __pycache__/
 *.py[cod]
 *.egg-info/
+dist/
+build/
 .pytest_cache/
+.ruff_cache/
+.mypy_cache/
 .ipynb_checkpoints/
 .coverage
 htmlcov/
-# Local configuration and credentials
+
+# Local configuration, credentials, logs, and editor state
 .env
 .env.*
 !.env.example
+*.local.*
+*.log
 *.pem
 *.key
+*.orig
+*.swp
 .vscode/
 .idea/
 Thumbs.db
+desktop.ini
 .DS_Store
