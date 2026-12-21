@@ -1,7 +1,9 @@
 # Kairos — Complete Project Explanation
 
-**Scope:** Standalone engineering, architecture, methodology, verification, and file-by-file reference for the entire Kairos WS7 & WS8 repository.  
-**Snapshot status:** Controlled demonstration only — **Official Event Status: `HOLD`**.  
+**Scope:** Standalone engineering, architecture, methodology, verification, and file-by-file reference for the entire Kairos WS7 & WS8 repository.
+
+**Snapshot status:** Controlled demonstration only — **Official Event Status: `HOLD`**.
+
 **Companion docs:** [README.md](README.md) · [One-page review brief (PDF)](docs/Kairos_Scoring_Review.pdf).
 
 > All 15 earlier Markdown files from the initial delivery remain permanently preserved in Git history under tag `v0.1.0-pilot-baseline` (commit `844949d`). This document consolidates every verified technical fact, formula, decision, limitation, and module description into one maintainable reference with zero links to gitignored local files.
