@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Independent gold scorecard</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:16px/1.55 system-ui,sans-serif;background:#f4f6f5;color:#182e42}
+main,header div{width:min(920px,92%);margin:auto}header{background:#102942;color:#fff}
+header div{padding:17px 0;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+header b,.eyebrow{font-size:12px;text-transform:uppercase;letter-spacing:.15em;font-weight:750}header b{color:#89ead9}
+header span{font-size:13px}h1{font-size:clamp(2rem,5vw,3.1rem);letter-spacing:-.045em;margin:5px 0;line-height:1.13}
+p{margin:8px 0 14px}main{padding:32px 0 48px}.eyebrow{color:#096559}
+small,.hint{color:#475f6e}.row{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin:14px 0}
+section{border-top:1px solid #c7d4d4;padding:22px 0 12px;margin-top:12px}label,legend,h2{font-weight:650;font-size:1rem}
+h2{font-size:1.18rem;margin:0 0 10px}input,textarea{font:inherit;display:block;width:100%;border:1px solid #a8babd;border-radius:7px;padding:11px 12px;margin-top:6px;background:white;color:#182e42}
+textarea{resize:vertical;min-height:90px}fieldset{border:0;padding:0;margin:0;min-width:0}legend{font-size:1.15rem;padding:0}
+.choices{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:12px 0}
+.choices label{display:block;position:relative}.choices input{position:absolute;opacity:0;width:1px}
+.choices span{display:block;background:white;text-align:center;font-size:1.25rem;padding:11px;border:1px solid #b6ccca;border-radius:8px;cursor:pointer}
+input:checked+span,button{background:#096759;color:white;border-color:#096759}
+:focus-visible,input:focus-visible+span{outline:3px solid #c2760a;outline-offset:3px}
+.selection{background:#e1f1ed;font-size:15px;border-left:4px solid #128273;padding:12px 14px;margin:0 0 8px}
+details{font-size:.92rem}summary{cursor:pointer;color:#096759;font-weight:600;padding:5px 0}li{padding-bottom:8px}
+button{padding:13px 22px;border:0;border-radius:7px;cursor:pointer;font:600 1rem system-ui}button.secondary{color:#21515d;background:#e0eaed}
+button:disabled{opacity:.6}#msg{font-weight:600;color:#8d390d}#msg.good{color:#07614d}.buttons{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+[hidden]{display:none!important}@media(max-width:600px){.row{grid-template-columns:1fr;gap:14px}main{padding-top:18px}.choices{gap:5px}}
+</style></head><body>
+<header><div><b>Hackathon evaluation &nbsp; / &nbsp; WS8</b><span>Blind calibration &nbsp; · &nbsp; Offline</span></div></header>
+<main><div class="eyebrow">Judge scorecard &nbsp; / &nbsp; Independent ratings</div>
+<h1>Calibration ballot</h1><p>Use the published event rubric to assess this frozen project. Record your own ratings before viewing AI results or other judges’ scores. Enter only blind IDs.</p>
+<p class="selection">Each area needs one score and a supporting observation with a file and line, slide or timestamp. Stop if evidence is missing and request review.</p>
+<form id="form" autocomplete="off">
+<div class="row"><label>Team ID<input id="team" required pattern="Team #[0-9]{3}" placeholder="Team #000"></label>
+<label>Judge ID<input id="judge" required pattern="J[0-9]{3}" placeholder="J000"></label></div>
+<div id="ratings"></div>
+<label><input required type="checkbox" id="independent" style="display:inline;width:auto"> I rated this project independently using the event rubric.</label>
+<div class="buttons"><button type="submit">Download blind ballot</button></div><p id="msg" role="status"></p></form>
+<small>Use one ballot per team. Submit files through the event’s protected collection process. This page does not transmit data or save a draft.</small></main>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const areas={codebase:"Codebase",architecture:"Architecture",security:"Security",performance:"Performance",design:"Design and UX",idea:"Idea, innovation and impact",pitch:"Pitch"};
+for (const [k,title] of Object.entries(areas)){
+ const box=document.createElement("section");
+ const field=document.createElement("fieldset"), legend=document.createElement("legend");
+ legend.textContent=title;field.append(legend);
+ const choices=document.createElement("div");choices.className="choices";
+ for(let n=1;n<=5;n++){
+  const label=document.createElement("label"),r=document.createElement("input"),span=document.createElement("span");
+  r.type="radio";r.required=true;r.name=k;r.value=String(n);span.textContent=n;
+  label.append(r,span);choices.append(label);
+ }
+ field.append(choices);
+ const note=document.createElement("label"),input=document.createElement("input");
+ note.textContent="Evidence and reason";input.required=true;input.maxLength=1200;input.id="note-"+k;
+ input.placeholder="Include a locator and what it demonstrates";note.append(input);box.append(field,note);$("ratings").append(box);
+}
+$("form").onsubmit=e=>{
+ e.preventDefault();const values=new FormData($("form")),record={kind:"blind_calibration",team:$("team").value,judge:$("judge").value,ratings:{},evidence:{}};
+ for(const k of Object.keys(areas)){
+  const note=$("note-"+k);
+  if(!note.value.trim()){note.focus();$("msg").textContent="Enter supporting evidence for "+areas[k]+".";return;}
+  record.ratings[k]=Number(values.get(k));record.evidence[k]=note.value.trim();
+ }
+ const a=document.createElement("a");a.download=record.team.slice(-3)+"-"+record.judge+"-gold.json";
+ a.href=URL.createObjectURL(new Blob([JSON.stringify(record,null,2)],{type:"application/json"}));
+ document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+ $("msg").className="good";$("msg").textContent="Download requested. Verify the saved ballot before closing.";
+};
+</script></body></html>

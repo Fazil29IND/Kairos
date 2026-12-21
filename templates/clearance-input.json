@@ -1,0 +1,24 @@
+{
+  "reviewer": "",
+  "authority_ref": "",
+  "decisions": {
+    "idea": {
+      "decision": "hold",
+      "score": null,
+      "justification": "",
+      "citations": [],
+      "confidence": null,
+      "injection_cleared_by_ws5": false,
+      "ws5_clearance_ref": ""
+    },
+    "pitch": {
+      "decision": "hold",
+      "score": null,
+      "justification": "",
+      "citations": [],
+      "confidence": null,
+      "injection_cleared_by_ws5": false,
+      "ws5_clearance_ref": ""
+    }
+  }
+}

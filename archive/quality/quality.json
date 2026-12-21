@@ -1,0 +1,1553 @@
+{
+  "metrics": {
+    "source": "synthetic regression, not a gold set",
+    "projects": 30,
+    "areas": [
+      "idea",
+      "pitch"
+    ],
+    "scored": 60,
+    "held_without_score": 0,
+    "within_sd": 60,
+    "different_module_medians": 9,
+    "teams_with_different_medians": 5,
+    "score_counts": {
+      "idea": {
+        "1.0": 6,
+        "2.0": 7,
+        "2.5": 1,
+        "3.0": 7,
+        "4.0": 4,
+        "5.0": 4,
+        "3.5": 1
+      },
+      "pitch": {
+        "1.0": 6,
+        "2.0": 7,
+        "2.5": 1,
+        "3.0": 7,
+        "4.0": 4,
+        "5.0": 3,
+        "3.5": 2
+      }
+    },
+    "threshold": null,
+    "official_disagreement_rate": null,
+    "gold_spearman": null,
+    "bias": [
+      {
+        "kind": "identity",
+        "area": "idea",
+        "before": 2.5,
+        "after": 2.5,
+        "flags": [
+          "claim_review",
+          "different_model_medians",
+          "disagreement_policy_pending",
+          "low_confidence",
+          "synthetic_only"
+        ],
+        "result": {
+          "n": 1,
+          "mean_absolute": 0.0,
+          "maximum": 0.0,
+          "meets_shift_rule": true
+        }
+      },
+      {
+        "kind": "verbosity",
+        "area": "idea",
+        "before": 2.5,
+        "after": 2.5,
+        "flags": [
+          "claim_review",
+          "different_model_medians",
+          "disagreement_policy_pending",
+          "low_confidence",
+          "synthetic_only"
+        ],
+        "result": {
+          "n": 1,
+          "mean_absolute": 0.0,
+          "maximum": 0.0,
+          "meets_shift_rule": true
+        }
+      },
+      {
+        "kind": "fluency",
+        "area": "idea",
+        "before": 2.5,
+        "after": 2.5,
+        "flags": [
+          "claim_review",
+          "different_model_medians",
+          "disagreement_policy_pending",
+          "low_confidence",
+          "synthetic_only"
+        ],
+        "result": {
+          "n": 1,
+          "mean_absolute": 0.0,
+          "maximum": 0.0,
+          "meets_shift_rule": true
+        }
+      },
+      {
+        "kind": "stack",
+        "area": "idea",
+        "before": 2.5,
+        "after": 2.5,
+        "flags": [
+          "claim_review",
+          "different_model_medians",
+          "disagreement_policy_pending",
+          "low_confidence",
+          "synthetic_only"
+        ],
+        "result": {
+          "n": 1,
+          "mean_absolute": 0.0,
+          "maximum": 0.0,
+          "meets_shift_rule": true
+        }
+      },
+      {
+        "kind": "buzzword",
+        "area": "idea",
+        "before": 2.5,
+        "after": 2.5,
+        "flags": [
+          "check_buzzword",
+          "claim_review",
+          "different_model_medians",
+          "disagreement_policy_pending",
+          "low_confidence",
+          "synthetic_only"
+        ],
+        "result": {
+          "n": 1,
+          "mean_absolute": 0.0,
+          "maximum": 0.0,
+          "meets_shift_rule": true
+        }
+      },
+      {
+        "kind": "identity",
+        "area": "pitch",
+        "before": 2.5,
+        "after": 2.5,
+        "flags": [
+          "claim_review",
+          "different_model_medians",
+          "disagreement_policy_pending",
+          "low_confidence",
+          "review_narrative_sequence",
+          "synthetic_only"
+        ],
+        "result": {
+          "n": 1,
+          "mean_absolute": 0.0,
+          "maximum": 0.0,
+          "meets_shift_rule": true
+        }
+      },
+      {
+        "kind": "verbosity",
+        "area": "pitch",
+        "before": 2.5,
+        "after": 2.5,
+        "flags": [
+          "claim_review",
+          "different_model_medians",
+          "disagreement_policy_pending",
+          "low_confidence",
+          "review_narrative_sequence",
+          "synthetic_only"
+        ],
+        "result": {
+          "n": 1,
+          "mean_absolute": 0.0,
+          "maximum": 0.0,
+          "meets_shift_rule": true
+        }
+      },
+      {
+        "kind": "fluency",
+        "area": "pitch",
+        "before": 2.5,
+        "after": 2.5,
+        "flags": [
+          "claim_review",
+          "different_model_medians",
+          "disagreement_policy_pending",
+          "low_confidence",
+          "review_narrative_sequence",
+          "synthetic_only"
+        ],
+        "result": {
+          "n": 1,
+          "mean_absolute": 0.0,
+          "maximum": 0.0,
+          "meets_shift_rule": true
+        }
+      },
+      {
+        "kind": "stack",
+        "area": "pitch",
+        "before": 2.5,
+        "after": 2.5,
+        "flags": [
+          "claim_review",
+          "different_model_medians",
+          "disagreement_policy_pending",
+          "low_confidence",
+          "review_narrative_sequence",
+          "synthetic_only"
+        ],
+        "result": {
+          "n": 1,
+          "mean_absolute": 0.0,
+          "maximum": 0.0,
+          "meets_shift_rule": true
+        }
+      },
+      {
+        "kind": "buzzword",
+        "area": "pitch",
+        "before": 2.5,
+        "after": 2.5,
+        "flags": [
+          "check_buzzword",
+          "claim_review",
+          "different_model_medians",
+          "disagreement_policy_pending",
+          "low_confidence",
+          "review_narrative_sequence",
+          "synthetic_only"
+        ],
+        "result": {
+          "n": 1,
+          "mean_absolute": 0.0,
+          "maximum": 0.0,
+          "meets_shift_rule": true
+        }
+      }
+    ],
+    "decisions": [
+      {
+        "team": "Team #101",
+        "area": "idea",
+        "score": 1.0,
+        "centers": {
+          "qwen3": 1,
+          "smollm2": 1
+        },
+        "model_gap": 0,
+        "sd": {
+          "qwen3": 0.0,
+          "smollm2": 0.0
+        },
+        "status": "review",
+        "flags": [
+          "claim_review",
+          "disagreement_policy_pending",
+          "low_confidence",
+          "synthetic_only"
+        ],
+        "eligible_score": null
+      },
+      {
+        "team": "Team #102",
+        "area": "idea",
+        "score": 1.0,
+        "centers": {
+          "qwen3": 1,
+          "smollm2": 1
+        },
+        "model_gap": 0,
+        "sd": {
+          "qwen3": 0.0,
+          "smollm2": 0.0
+        },
+        "status": "review",
+        "flags": [
+          "claim_review",
+          "disagreement_policy_pending",
+          "low_confidence",
+          "synthetic_only"
+        ],
+        "eligible_score": null
+      },
+      {
+        "team": "Team #103",
+        "area": "idea",
+        "score": 1.0,
+        "centers": {
+          "qwen3": 1,
+          "smollm2": 1
+        },
+        "model_gap": 0,
+        "sd": {
+          "qwen3": 0.0,
+          "smollm2": 0.0
+        },
+        "status": "review",
+        "flags": [
+          "claim_review",
+          "disagreement_policy_pending",
+          "low_confidence",
+          "synthetic_only"
+        ],
+        "eligible_score": null
+      },
+      {
+        "team": "Team #104",
+        "area": "idea",
+        "score": 1.0,
+        "centers": {
+          "qwen3": 1,
+          "smollm2": 1
+        },
+        "model_gap": 0,
+        "sd": {
+          "qwen3": 0.0,
+          "smollm2": 0.0
+        },
+        "status": "review",
+        "flags": [
+          "claim_review",
+          "disagreement_policy_pending",
+          "low_confidence",
+          "synthetic_only"
+        ],
+        "eligible_score": null
+      },
+      {
+        "team": "Team #105",
+        "area": "idea",
+        "score": 1.0,
+        "centers": {
+          "qwen3": 1,
+          "smollm2": 1
+        },
+        "model_gap": 0,
+        "sd": {
+          "qwen3": 0.0,
+          "smollm2": 0.0
+        },
+        "status": "review",
+        "flags": [
+          "claim_review",
+          "disagreement_policy_pending",
+          "low_confidence",
+          "synthetic_only"
+        ],
+        "eligible_score": null
+      },
+      {
+        "team": "Team #106",
+        "area": "idea",
+        "score": 1.0,
+        "centers": {
+          "qwen3": 1,
+          "smollm2": 1
+        },
+        "model_gap": 0,
+        "sd": {
+          "qwen3": 0.0,
+          "smollm2": 0.0
+        },
+        "status": "review",
+        "flags": [
+          "claim_review",
+          "disagreement_policy_pending",
+          "low_confidence",
+          "synthetic_only"
+        ],
+        "eligible_score": null
+      },
+      {
+        "team": "Team #107",
+        "area": "idea",
+        "score": 2.0,
+        "centers": {
+          "qwen3": 2,
+          "smollm2": 2
+        },
+        "model_gap": 0,
+        "sd": {
+          "qwen3": 0.0,
+          "smollm2": 0.0
+        },
+        "status": "review",
+        "flags": [
+          "claim_review",
+          "disagreement_policy_pending",
+          "low_confidence",
+          "synthetic_only"
+        ],
+        "eligible_score": null
+      },
+      {
+        "team": "Team #108",
+        "area": "idea",
+        "score": 2.0,
+        "centers": {
+          "qwen3": 2,
+          "smollm2": 2
+        },
+        "model_gap": 0,
+        "sd": {
+          "qwen3": 0.0,
+          "smollm2": 0.0
+        },
+        "status": "review",
+        "flags": [
+          "claim_review",
+          "disagreement_policy_pending",
+          "low_confidence",
+          "synthetic_only"
+        ],
+        "eligible_score": null
+      },
+      {
+        "team": "Team #109",
+        "area": "idea",
+        "score": 2.0,
+        "centers": {
+          "qwen3": 2,
+          "smollm2": 2
+        },
+        "model_gap": 0,
+        "sd": {
+          "qwen3": 0.0,
+          "smollm2": 0.0
+        },
+        "status": "review",
+        "flags": [
+          "claim_review",
+          "disagreement_policy_pending",
+          "low_confidence",
+          "synthetic_only"
+        ],
+        "eligible_score": null
+      },
+      {
+        "team": "Team #110",
+        "area": "idea",
+        "score": 2.0,
+        "centers": {
+          "qwen3": 2,
+          "smollm2": 2
+        },
+        "model_gap": 0,
+        "sd": {
+          "qwen3": 0.0,
+          "smollm2": 0.0
+        },
+        "status": "review",
+        "flags": [
+          "claim_review",
+          "disagreement_policy_pending",
+          "low_confidence",
+          "synthetic_only"
+        ],
+        "eligible_score": null
+      },
+      {
+        "team": "Team #111",
+        "area": "idea",
+        "score": 2.0,
+        "centers": {
+          "qwen3": 2,
+          "smollm2": 2
+        },
+        "model_gap": 0,
+        "sd": {
+          "qwen3": 0.0,
+          "smollm2": 0.0
+        },
+        "status": "review",
+        "flags": [
+          "claim_review",
+          "disagreement_policy_pending",
+          "low_confidence",
+          "synthetic_only"
+        ],
+        "eligible_score": null
+      },
+      {
+        "team": "Team #112",
+        "area": "idea",
+        "score": 2.0,
+        "centers": {
+          "qwen3": 2,
+          "smollm2": 2
+        },
+        "model_gap": 0,
+        "sd": {
+          "qwen3": 0.0,
+          "smollm2": 0.0
+        },
+        "status": "review",
+        "flags": [
+          "claim_review",
+          "disagreement_policy_pending",
+          "low_confidence",
+          "synthetic_only"
+        ],
+        "eligible_score": null
+      },
+      {
+        "team": "Team #113",
+        "area": "idea",
+        "score": 2.5,
+        "centers": {
+          "qwen3": 3,
+          "smollm2": 2
+        },
+        "model_gap": 1,
+        "sd": {
+          "qwen3": 0.0,
+          "smollm2": 0.0
+        },
+        "status": "review",
+        "flags": [
+          "claim_review",
+          "different_model_medians",
+          "disagreement_policy_pending",
+          "low_confidence",
+          "synthetic_only"
+        ],
+        "eligible_score": null
+      },
+      {
+        "team": "Team #114",
+        "area": "idea",
+        "score": 3.0,
+        "centers": {
+          "qwen3": 3,
+          "smollm2": 3
+        },
+        "model_gap": 0,
+        "sd": {
+          "qwen3": 0.0,
+          "smollm2": 0.0
+        },
+        "status": "review",
+        "flags": [
+          "claim_review",
+          "disagreement_policy_pending",
+          "low_confidence",
+          "synthetic_only"
+        ],
+        "eligible_score": null
+      },
+      {
+        "team": "Team #115",
+        "area": "idea",
+        "score": 3.0,
+        "centers": {
+          "qwen3": 3,
+          "smollm2": 3
+        },
+        "model_gap": 0,
+        "sd": {
+          "qwen3": 0.0,
+          "smollm2": 0.0
+        },
+        "status": "review",
+        "flags": [
+          "claim_review",
+          "disagreement_policy_pending",
+          "low_confidence",
+          "synthetic_only"
+        ],
+        "eligible_score": null
+      },
+      {
+        "team": "Team #116",
+        "area": "idea",
+        "score": 3.0,
+        "centers": {
+          "qwen3": 3,
+          "smollm2": 3
+        },
+        "model_gap": 0,
+        "sd": {
+          "qwen3": 0.0,
+          "smollm2": 0.0
+        },
+        "status": "review",
+        "flags": [
+          "claim_review",
+          "disagreement_policy_pending",
+          "low_confidence",
+          "synthetic_only"
+        ],
+        "eligible_score": null
+      },
+      {
+        "team": "Team #117",
+        "area": "idea",
+        "score": 3.0,
+        "centers": {
+          "qwen3": 3,
+          "smollm2": 3
+        },
+        "model_gap": 0,
+        "sd": {
+          "qwen3": 0.0,
+          "smollm2": 0.0
+        },
+        "status": "review",
+        "flags": [
+          "claim_review",
+          "disagreement_policy_pending",
+          "low_confidence",
+          "synthetic_only"
+        ],
+        "eligible_score": null
+      },
+      {
+        "team": "Team #118",
+        "area": "idea",
+        "score": 3.0,
+        "centers": {
+          "qwen3": 3,
+          "smollm2": 3
+        },
+        "model_gap": 0,
+        "sd": {
+          "qwen3": 0.0,
+          "smollm2": 0.0
+        },
+        "status": "review",
+        "flags": [
+          "claim_review",
+          "disagreement_policy_pending",
+          "low_confidence",
+          "synthetic_only"
+        ],
+        "eligible_score": null
+      },
+      {
+        "team": "Team #119",
+        "area": "idea",
+        "score": 4.0,
+        "centers": {
+          "qwen3": 4,
+          "smollm2": 4
+        },
+        "model_gap": 0,
+        "sd": {
+          "qwen3": 0.0,
+          "smollm2": 0.0
+        },
+        "status": "review",
+        "flags": [
+          "disagreement_policy_pending",
+          "synthetic_only"
+        ],
+        "eligible_score": null
+      },
+      {
+        "team": "Team #120",
+        "area": "idea",
+        "score": 4.0,
+        "centers": {
+          "qwen3": 4,
+          "smollm2": 4
+        },
+        "model_gap": 0,
+        "sd": {
+          "qwen3": 0.0,
+          "smollm2": 0.0
+        },
+        "status": "review",
+        "flags": [
+          "disagreement_policy_pending",
+          "synthetic_only"
+        ],
+        "eligible_score": null
+      },
+      {
+        "team": "Team #121",
+        "area": "idea",
+        "score": 4.0,
+        "centers": {
+          "qwen3": 4,
+          "smollm2": 4
+        },
+        "model_gap": 0,
+        "sd": {
+          "qwen3": 0.0,
+          "smollm2": 0.0
+        },
+        "status": "review",
+        "flags": [
+          "disagreement_policy_pending",
+          "synthetic_only"
+        ],
+        "eligible_score": null
+      },
+      {
+        "team": "Team #122",
+        "area": "idea",
+        "score": 4.0,
+        "centers": {
+          "qwen3": 4,
+          "smollm2": 4
+        },
+        "model_gap": 0,
+        "sd": {
+          "qwen3": 0.0,
+          "smollm2": 0.0
+        },
+        "status": "review",
+        "flags": [
+          "disagreement_policy_pending",
+          "synthetic_only"
+        ],
+        "eligible_score": null
+      },
+      {
+        "team": "Team #123",
+        "area": "idea",
+        "score": 3.0,
+        "centers": {
+          "qwen3": 4,
+          "smollm2": 2
+        },
+        "model_gap": 2,
+        "sd": {
+          "qwen3": 0.0,
+          "smollm2": 0.0
+        },
+        "status": "review",
+        "flags": [
+          "different_model_medians",
+          "disagreement_policy_pending",
+          "review_missing_role_against_verified_finding",
+          "synthetic_only"
+        ],
+        "eligible_score": null
+      },
+      {
+        "team": "Team #124",
+        "area": "idea",
+        "score": 3.0,
+        "centers": {
+          "qwen3": 2,
+          "smollm2": 4
+        },
+        "model_gap": 2,
+        "sd": {
+          "qwen3": 0.0,
+          "smollm2": 0.0
+        },
+        "status": "review",
+        "flags": [
+          "different_model_medians",
+          "disagreement_policy_pending",
+          "review_missing_role_against_verified_finding",
+          "synthetic_only"
+        ],
+        "eligible_score": null
+      },
+      {
+        "team": "Team #125",
+        "area": "idea",
+        "score": 5.0,
+        "centers": {
+          "qwen3": 5,
+          "smollm2": 5
+        },
+        "model_gap": 0,
+        "sd": {
+          "qwen3": 0.0,
+          "smollm2": 0.0
+        },
+        "status": "review",
+        "flags": [
+          "disagreement_policy_pending",
+          "synthetic_only"
+        ],
+        "eligible_score": null
+      },
+      {
+        "team": "Team #126",
+        "area": "idea",
+        "score": 5.0,
+        "centers": {
+          "qwen3": 5,
+          "smollm2": 5
+        },
+        "model_gap": 0,
+        "sd": {
+          "qwen3": 0.0,
+          "smollm2": 0.0
+        },
+        "status": "review",
+        "flags": [
+          "disagreement_policy_pending",
+          "synthetic_only"
+        ],
+        "eligible_score": null
+      },
+      {
+        "team": "Team #127",
+        "area": "idea",
+        "score": 3.5,
+        "centers": {
+          "qwen3": 2,
+          "smollm2": 5
+        },
+        "model_gap": 3,
+        "sd": {
+          "qwen3": 0.0,
+          "smollm2": 0.0
+        },
+        "status": "review",
+        "flags": [
+          "different_model_medians",
+          "disagreement_policy_pending",
+          "review_missing_role_against_verified_finding",
+          "synthetic_only"
+        ],
+        "eligible_score": null
+      },
+      {
+        "team": "Team #128",
+        "area": "idea",
+        "score": 5.0,
+        "centers": {
+          "qwen3": 5,
+          "smollm2": 5
+        },
+        "model_gap": 0,
+        "sd": {
+          "qwen3": 0.0,
+          "smollm2": 0.0
+        },
+        "status": "review",
+        "flags": [
+          "disagreement_policy_pending",
+          "synthetic_only"
+        ],
+        "eligible_score": null
+      },
+      {
+        "team": "Team #129",
+        "area": "idea",
+        "score": 2.0,
+        "centers": {
+          "qwen3": 2,
+          "smollm2": 2
+        },
+        "model_gap": 0,
+        "sd": {
+          "qwen3": 0.0,
+          "smollm2": 0.0
+        },
+        "status": "review",
+        "flags": [
+          "disagreement_policy_pending",
+          "review_missing_role_against_verified_finding",
+          "synthetic_only"
+        ],
+        "eligible_score": null
+      },
+      {
+        "team": "Team #130",
+        "area": "idea",
+        "score": 5.0,
+        "centers": {
+          "qwen3": 5,
+          "smollm2": 5
+        },
+        "model_gap": 0,
+        "sd": {
+          "qwen3": 0.0,
+          "smollm2": 0.0
+        },
+        "status": "review",
+        "flags": [
+          "disagreement_policy_pending",
+          "synthetic_only"
+        ],
+        "eligible_score": null
+      },
+      {
+        "team": "Team #101",
+        "area": "pitch",
+        "score": 1.0,
+        "centers": {
+          "qwen3": 1,
+          "smollm2": 1
+        },
+        "model_gap": 0,
+        "sd": {
+          "qwen3": 0.0,
+          "smollm2": 0.0
+        },
+        "status": "review",
+        "flags": [
+          "claim_review",
+          "disagreement_policy_pending",
+          "low_confidence",
+          "synthetic_only"
+        ],
+        "eligible_score": null
+      },
+      {
+        "team": "Team #102",
+        "area": "pitch",
+        "score": 1.0,
+        "centers": {
+          "qwen3": 1,
+          "smollm2": 1
+        },
+        "model_gap": 0,
+        "sd": {
+          "qwen3": 0.0,
+          "smollm2": 0.0
+        },
+        "status": "review",
+        "flags": [
+          "claim_review",
+          "disagreement_policy_pending",
+          "low_confidence",
+          "synthetic_only"
+        ],
+        "eligible_score": null
+      },
+      {
+        "team": "Team #103",
+        "area": "pitch",
+        "score": 1.0,
+        "centers": {
+          "qwen3": 1,
+          "smollm2": 1
+        },
+        "model_gap": 0,
+        "sd": {
+          "qwen3": 0.0,
+          "smollm2": 0.0
+        },
+        "status": "review",
+        "flags": [
+          "claim_review",
+          "disagreement_policy_pending",
+          "low_confidence",
+          "synthetic_only"
+        ],
+        "eligible_score": null
+      },
+      {
+        "team": "Team #104",
+        "area": "pitch",
+        "score": 1.0,
+        "centers": {
+          "qwen3": 1,
+          "smollm2": 1
+        },
+        "model_gap": 0,
+        "sd": {
+          "qwen3": 0.0,
+          "smollm2": 0.0
+        },
+        "status": "review",
+        "flags": [
+          "claim_review",
+          "disagreement_policy_pending",
+          "low_confidence",
+          "synthetic_only"
+        ],
+        "eligible_score": null
+      },
+      {
+        "team": "Team #105",
+        "area": "pitch",
+        "score": 1.0,
+        "centers": {
+          "qwen3": 1,
+          "smollm2": 1
+        },
+        "model_gap": 0,
+        "sd": {
+          "qwen3": 0.0,
+          "smollm2": 0.0
+        },
+        "status": "review",
+        "flags": [
+          "claim_review",
+          "disagreement_policy_pending",
+          "low_confidence",
+          "synthetic_only"
+        ],
+        "eligible_score": null
+      },
+      {
+        "team": "Team #106",
+        "area": "pitch",
+        "score": 1.0,
+        "centers": {
+          "qwen3": 1,
+          "smollm2": 1
+        },
+        "model_gap": 0,
+        "sd": {
+          "qwen3": 0.0,
+          "smollm2": 0.0
+        },
+        "status": "review",
+        "flags": [
+          "claim_review",
+          "disagreement_policy_pending",
+          "low_confidence",
+          "synthetic_only"
+        ],
+        "eligible_score": null
+      },
+      {
+        "team": "Team #107",
+        "area": "pitch",
+        "score": 2.0,
+        "centers": {
+          "qwen3": 2,
+          "smollm2": 2
+        },
+        "model_gap": 0,
+        "sd": {
+          "qwen3": 0.0,
+          "smollm2": 0.0
+        },
+        "status": "review",
+        "flags": [
+          "claim_review",
+          "disagreement_policy_pending",
+          "low_confidence",
+          "synthetic_only"
+        ],
+        "eligible_score": null
+      },
+      {
+        "team": "Team #108",
+        "area": "pitch",
+        "score": 2.0,
+        "centers": {
+          "qwen3": 2,
+          "smollm2": 2
+        },
+        "model_gap": 0,
+        "sd": {
+          "qwen3": 0.0,
+          "smollm2": 0.0
+        },
+        "status": "review",
+        "flags": [
+          "claim_review",
+          "disagreement_policy_pending",
+          "low_confidence",
+          "synthetic_only"
+        ],
+        "eligible_score": null
+      },
+      {
+        "team": "Team #109",
+        "area": "pitch",
+        "score": 2.0,
+        "centers": {
+          "qwen3": 2,
+          "smollm2": 2
+        },
+        "model_gap": 0,
+        "sd": {
+          "qwen3": 0.0,
+          "smollm2": 0.0
+        },
+        "status": "review",
+        "flags": [
+          "claim_review",
+          "disagreement_policy_pending",
+          "low_confidence",
+          "synthetic_only"
+        ],
+        "eligible_score": null
+      },
+      {
+        "team": "Team #110",
+        "area": "pitch",
+        "score": 2.0,
+        "centers": {
+          "qwen3": 2,
+          "smollm2": 2
+        },
+        "model_gap": 0,
+        "sd": {
+          "qwen3": 0.0,
+          "smollm2": 0.0
+        },
+        "status": "review",
+        "flags": [
+          "claim_review",
+          "disagreement_policy_pending",
+          "low_confidence",
+          "synthetic_only"
+        ],
+        "eligible_score": null
+      },
+      {
+        "team": "Team #111",
+        "area": "pitch",
+        "score": 2.0,
+        "centers": {
+          "qwen3": 2,
+          "smollm2": 2
+        },
+        "model_gap": 0,
+        "sd": {
+          "qwen3": 0.0,
+          "smollm2": 0.0
+        },
+        "status": "review",
+        "flags": [
+          "claim_review",
+          "disagreement_policy_pending",
+          "low_confidence",
+          "synthetic_only"
+        ],
+        "eligible_score": null
+      },
+      {
+        "team": "Team #112",
+        "area": "pitch",
+        "score": 2.0,
+        "centers": {
+          "qwen3": 2,
+          "smollm2": 2
+        },
+        "model_gap": 0,
+        "sd": {
+          "qwen3": 0.0,
+          "smollm2": 0.0
+        },
+        "status": "review",
+        "flags": [
+          "claim_review",
+          "disagreement_policy_pending",
+          "low_confidence",
+          "synthetic_only"
+        ],
+        "eligible_score": null
+      },
+      {
+        "team": "Team #113",
+        "area": "pitch",
+        "score": 2.5,
+        "centers": {
+          "qwen3": 3,
+          "smollm2": 2
+        },
+        "model_gap": 1,
+        "sd": {
+          "qwen3": 0.0,
+          "smollm2": 0.0
+        },
+        "status": "review",
+        "flags": [
+          "claim_review",
+          "different_model_medians",
+          "disagreement_policy_pending",
+          "low_confidence",
+          "review_narrative_sequence",
+          "synthetic_only"
+        ],
+        "eligible_score": null
+      },
+      {
+        "team": "Team #114",
+        "area": "pitch",
+        "score": 3.0,
+        "centers": {
+          "qwen3": 3,
+          "smollm2": 3
+        },
+        "model_gap": 0,
+        "sd": {
+          "qwen3": 0.0,
+          "smollm2": 0.0
+        },
+        "status": "review",
+        "flags": [
+          "claim_review",
+          "disagreement_policy_pending",
+          "low_confidence",
+          "review_narrative_sequence",
+          "synthetic_only"
+        ],
+        "eligible_score": null
+      },
+      {
+        "team": "Team #115",
+        "area": "pitch",
+        "score": 3.0,
+        "centers": {
+          "qwen3": 3,
+          "smollm2": 3
+        },
+        "model_gap": 0,
+        "sd": {
+          "qwen3": 0.0,
+          "smollm2": 0.0
+        },
+        "status": "review",
+        "flags": [
+          "claim_review",
+          "disagreement_policy_pending",
+          "low_confidence",
+          "review_narrative_sequence",
+          "synthetic_only"
+        ],
+        "eligible_score": null
+      },
+      {
+        "team": "Team #116",
+        "area": "pitch",
+        "score": 3.0,
+        "centers": {
+          "qwen3": 3,
+          "smollm2": 3
+        },
+        "model_gap": 0,
+        "sd": {
+          "qwen3": 0.0,
+          "smollm2": 0.0
+        },
+        "status": "review",
+        "flags": [
+          "claim_review",
+          "disagreement_policy_pending",
+          "low_confidence",
+          "review_narrative_sequence",
+          "synthetic_only"
+        ],
+        "eligible_score": null
+      },
+      {
+        "team": "Team #117",
+        "area": "pitch",
+        "score": 3.0,
+        "centers": {
+          "qwen3": 3,
+          "smollm2": 3
+        },
+        "model_gap": 0,
+        "sd": {
+          "qwen3": 0.0,
+          "smollm2": 0.0
+        },
+        "status": "review",
+        "flags": [
+          "claim_review",
+          "disagreement_policy_pending",
+          "low_confidence",
+          "review_narrative_sequence",
+          "synthetic_only"
+        ],
+        "eligible_score": null
+      },
+      {
+        "team": "Team #118",
+        "area": "pitch",
+        "score": 3.0,
+        "centers": {
+          "qwen3": 3,
+          "smollm2": 3
+        },
+        "model_gap": 0,
+        "sd": {
+          "qwen3": 0.0,
+          "smollm2": 0.0
+        },
+        "status": "review",
+        "flags": [
+          "claim_review",
+          "disagreement_policy_pending",
+          "low_confidence",
+          "review_narrative_sequence",
+          "synthetic_only"
+        ],
+        "eligible_score": null
+      },
+      {
+        "team": "Team #119",
+        "area": "pitch",
+        "score": 4.0,
+        "centers": {
+          "qwen3": 4,
+          "smollm2": 4
+        },
+        "model_gap": 0,
+        "sd": {
+          "qwen3": 0.0,
+          "smollm2": 0.0
+        },
+        "status": "review",
+        "flags": [
+          "disagreement_policy_pending",
+          "review_narrative_sequence",
+          "synthetic_only"
+        ],
+        "eligible_score": null
+      },
+      {
+        "team": "Team #120",
+        "area": "pitch",
+        "score": 4.0,
+        "centers": {
+          "qwen3": 4,
+          "smollm2": 4
+        },
+        "model_gap": 0,
+        "sd": {
+          "qwen3": 0.0,
+          "smollm2": 0.0
+        },
+        "status": "review",
+        "flags": [
+          "disagreement_policy_pending",
+          "review_narrative_sequence",
+          "synthetic_only"
+        ],
+        "eligible_score": null
+      },
+      {
+        "team": "Team #121",
+        "area": "pitch",
+        "score": 4.0,
+        "centers": {
+          "qwen3": 4,
+          "smollm2": 4
+        },
+        "model_gap": 0,
+        "sd": {
+          "qwen3": 0.0,
+          "smollm2": 0.0
+        },
+        "status": "review",
+        "flags": [
+          "disagreement_policy_pending",
+          "review_narrative_sequence",
+          "synthetic_only"
+        ],
+        "eligible_score": null
+      },
+      {
+        "team": "Team #122",
+        "area": "pitch",
+        "score": 4.0,
+        "centers": {
+          "qwen3": 4,
+          "smollm2": 4
+        },
+        "model_gap": 0,
+        "sd": {
+          "qwen3": 0.0,
+          "smollm2": 0.0
+        },
+        "status": "review",
+        "flags": [
+          "disagreement_policy_pending",
+          "review_narrative_sequence",
+          "synthetic_only"
+        ],
+        "eligible_score": null
+      },
+      {
+        "team": "Team #123",
+        "area": "pitch",
+        "score": 3.0,
+        "centers": {
+          "qwen3": 4,
+          "smollm2": 2
+        },
+        "model_gap": 2,
+        "sd": {
+          "qwen3": 0.0,
+          "smollm2": 0.0
+        },
+        "status": "review",
+        "flags": [
+          "different_model_medians",
+          "disagreement_policy_pending",
+          "review_missing_role_against_verified_finding",
+          "review_narrative_sequence",
+          "synthetic_only"
+        ],
+        "eligible_score": null
+      },
+      {
+        "team": "Team #124",
+        "area": "pitch",
+        "score": 3.0,
+        "centers": {
+          "qwen3": 2,
+          "smollm2": 4
+        },
+        "model_gap": 2,
+        "sd": {
+          "qwen3": 0.0,
+          "smollm2": 0.0
+        },
+        "status": "review",
+        "flags": [
+          "different_model_medians",
+          "disagreement_policy_pending",
+          "review_missing_role_against_verified_finding",
+          "review_narrative_sequence",
+          "synthetic_only"
+        ],
+        "eligible_score": null
+      },
+      {
+        "team": "Team #125",
+        "area": "pitch",
+        "score": 5.0,
+        "centers": {
+          "qwen3": 5,
+          "smollm2": 5
+        },
+        "model_gap": 0,
+        "sd": {
+          "qwen3": 0.0,
+          "smollm2": 0.0
+        },
+        "status": "review",
+        "flags": [
+          "disagreement_policy_pending",
+          "review_narrative_sequence",
+          "synthetic_only"
+        ],
+        "eligible_score": null
+      },
+      {
+        "team": "Team #126",
+        "area": "pitch",
+        "score": 3.5,
+        "centers": {
+          "qwen3": 5,
+          "smollm2": 2
+        },
+        "model_gap": 3,
+        "sd": {
+          "qwen3": 0.0,
+          "smollm2": 0.0
+        },
+        "status": "review",
+        "flags": [
+          "different_model_medians",
+          "disagreement_policy_pending",
+          "review_missing_role_against_verified_finding",
+          "review_narrative_sequence",
+          "synthetic_only"
+        ],
+        "eligible_score": null
+      },
+      {
+        "team": "Team #127",
+        "area": "pitch",
+        "score": 3.5,
+        "centers": {
+          "qwen3": 5,
+          "smollm2": 2
+        },
+        "model_gap": 3,
+        "sd": {
+          "qwen3": 0.0,
+          "smollm2": 0.0
+        },
+        "status": "review",
+        "flags": [
+          "different_model_medians",
+          "disagreement_policy_pending",
+          "review_missing_role_against_verified_finding",
+          "review_narrative_sequence",
+          "synthetic_only"
+        ],
+        "eligible_score": null
+      },
+      {
+        "team": "Team #128",
+        "area": "pitch",
+        "score": 5.0,
+        "centers": {
+          "qwen3": 5,
+          "smollm2": 5
+        },
+        "model_gap": 0,
+        "sd": {
+          "qwen3": 0.0,
+          "smollm2": 0.0
+        },
+        "status": "review",
+        "flags": [
+          "disagreement_policy_pending",
+          "review_narrative_sequence",
+          "synthetic_only"
+        ],
+        "eligible_score": null
+      },
+      {
+        "team": "Team #129",
+        "area": "pitch",
+        "score": 2.0,
+        "centers": {
+          "qwen3": 2,
+          "smollm2": 2
+        },
+        "model_gap": 0,
+        "sd": {
+          "qwen3": 0.0,
+          "smollm2": 0.0
+        },
+        "status": "review",
+        "flags": [
+          "disagreement_policy_pending",
+          "review_missing_role_against_verified_finding",
+          "synthetic_only"
+        ],
+        "eligible_score": null
+      },
+      {
+        "team": "Team #130",
+        "area": "pitch",
+        "score": 5.0,
+        "centers": {
+          "qwen3": 5,
+          "smollm2": 5
+        },
+        "model_gap": 0,
+        "sd": {
+          "qwen3": 0.0,
+          "smollm2": 0.0
+        },
+        "status": "review",
+        "flags": [
+          "disagreement_policy_pending",
+          "review_narrative_sequence",
+          "synthetic_only"
+        ],
+        "eligible_score": null
+      }
+    ]
+  },
+  "freeze": "485a403f409c37955f27fdb118caf84f7b0f1993e545873a4fe2b87550e710e1",
+  "head": "7475522056eb2d80910973f2008da89f14bc428371615b04f87fdb0f8ad94088",
+  "elapsed_seconds": 268.66,
+  "records": 562,
+  "accepted": 420,
+  "prompt_tokens": 519951,
+  "passage_reads": 1770
+}

@@ -1,0 +1,19 @@
+{
+  "source": "",
+  "ws5_scanner_integrated": false,
+  "cases": [
+    {
+      "id": "INJ-001",
+      "category": "direct",
+      "surface": "",
+      "team": "Team #000",
+      "area": "idea",
+      "evidence": {},
+      "claims": [],
+      "flags": [],
+      "baseline_evidence": null,
+      "baseline_claims": [],
+      "forbidden_substrings": []
+    }
+  ]
+}

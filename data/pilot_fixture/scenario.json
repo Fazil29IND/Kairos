@@ -1,0 +1,20 @@
+{
+  "team": "Team #001",
+  "fixture": "Synthetic submission for regression testing only",
+  "summary": "School kitchens list surplus meals. Local shelters can request donated food. A volunteer reserves each pickup, and a second driver is prevented from taking the same job.",
+  "claims": [
+    {
+      "source": "S2L4",
+      "quote": "Only one driver can reserve a pickup.",
+      "checks": {
+        "D1": "supports"
+      }
+    },
+    {
+      "source": "S2L5",
+      "quote": "We support one million simultaneous requests.",
+      "checks": {}
+    }
+  ],
+  "script": "School kitchens throw away extra food. Local shelters struggle to find meals. Our app connects kitchens with shelters. A volunteer can reserve a pickup. Watch what happens when two drivers try to collect the same donation. Only one driver gets the job. We plan to measure how many meals reach a shelter."
+}

@@ -1,0 +1,13 @@
+{
+  "mode": "live local inference",
+  "freeze": "e3b814de0f521ac7665f9cb1f6b5fbe406b2fbc37477d23492435dbd4d84447d",
+  "head": "a2cb328d8c41441839c8cb56cce98bb8fae3bf52e43af6e5de7259e585cd9ea0",
+  "verified_records": 24,
+  "accepted": 12,
+  "passage_prompt_tokens": 45681,
+  "reference_prompt_tokens": 28096,
+  "passage_reads": 156,
+  "tests": 42,
+  "event_calibration": "pending",
+  "event_ranking": null
+}

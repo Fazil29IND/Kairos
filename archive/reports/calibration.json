@@ -1,0 +1,18 @@
+{
+  "status": "pending_gold_data",
+  "reason": "Need 10 matched gold projects",
+  "projects_supplied": 0,
+  "judges_supplied": 0,
+  "overall_spearman": null,
+  "per_area": null,
+  "required_projects": 10,
+  "judges_per_project": [
+    3,
+    4,
+    5
+  ],
+  "target_overall": 0.7,
+  "minimum_per_area": 0.5,
+  "tuned_against_judges": false,
+  "signed_off": false
+}

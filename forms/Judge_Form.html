@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Live pitch · Judge scorecard</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:16px/1.55 system-ui,sans-serif;background:#f4f6f5;color:#182e42}
+main,header div{width:min(920px,92%);margin:auto}header{background:#102942;color:#fff}
+header div{padding:17px 0;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+header b,.eyebrow{font-size:12px;text-transform:uppercase;letter-spacing:.15em;font-weight:750}header b{color:#89ead9}
+header span{font-size:13px}h1{font-size:clamp(2rem,5vw,3.1rem);letter-spacing:-.045em;margin:5px 0;line-height:1.13}
+p{margin:8px 0 14px}main{padding:32px 0 48px}.eyebrow{color:#096559}
+small,.hint{color:#475f6e}.row{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin:14px 0}
+section{border-top:1px solid #c7d4d4;padding:22px 0 12px;margin-top:12px}label,legend,h2{font-weight:650;font-size:1rem}
+h2{font-size:1.18rem;margin:0 0 10px}input,textarea{font:inherit;display:block;width:100%;border:1px solid #a8babd;border-radius:7px;padding:11px 12px;margin-top:6px;background:white;color:#182e42}
+textarea{resize:vertical;min-height:90px}fieldset{border:0;padding:0;margin:0;min-width:0}legend{font-size:1.15rem;padding:0}
+.choices{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:12px 0}
+.choices label{display:block;position:relative}.choices input{position:absolute;opacity:0;width:1px}
+.choices span{display:block;background:white;text-align:center;font-size:1.25rem;padding:11px;border:1px solid #b6ccca;border-radius:8px;cursor:pointer}
+input:checked+span,button{background:#096759;color:white;border-color:#096759}
+:focus-visible,input:focus-visible+span{outline:3px solid #c2760a;outline-offset:3px}
+.selection{background:#e1f1ed;font-size:15px;border-left:4px solid #128273;padding:12px 14px;margin:0 0 8px}
+details{font-size:.92rem}summary{cursor:pointer;color:#096759;font-weight:600;padding:5px 0}li{padding-bottom:8px}
+button{padding:13px 22px;border:0;border-radius:7px;cursor:pointer;font:600 1rem system-ui}button.secondary{color:#21515d;background:#e0eaed}
+button:disabled{opacity:.6}#msg{font-weight:600;color:#8d390d}#msg.good{color:#07614d}.buttons{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+[hidden]{display:none!important}@media(max-width:600px){.row{grid-template-columns:1fr;gap:14px}main{padding-top:18px}.choices{gap:5px}}
+</style></head><body>
+<header><div><b>Hackathon evaluation &nbsp; / &nbsp; WS7</b><span>Independent review &nbsp; · &nbsp; Offline</span></div></header>
+<main><div class="eyebrow">Judge scorecard &nbsp; / &nbsp; Candidate rubric</div><h1>Live pitch</h1>
+<p class="hint">Score the evidence before comparing with the AI. Use blind IDs only. This form sends no data.</p>
+<form id="card" autocomplete="off">
+<fieldset id="initial">
+<div class="row"><label>Team ID<input id="team" required pattern="Team #[0-9]{3}" placeholder="Team #000" title="Team # followed by three digits"></label>
+<label>Judge ID<input id="judge" required pattern="J[0-9]{3}" placeholder="J000" title="J followed by three digits"></label></div>
+<section id="pitch"></section>
+<section id="delivery"></section>
+<section><h2>03 &nbsp; Evidence</h2><p class="hint">Describe a specific action and result. Leave out names, affiliations and personal characteristics.</p>
+<label>Live timestamp &nbsp; <small>MM:SS</small><input style="max-width:170px" id="timestamp" required placeholder="00:00" pattern="[0-9]{2}:[0-5][0-9]"></label><p></p>
+<label>Why do these ratings fit the evidence?<textarea id="justification" required maxlength="2000" placeholder="At this point the presenter showed…"></textarea></label></section>
+<button type="button" id="lock">Lock ratings and compare →</button></fieldset>
+<fieldset id="comparison" hidden disabled><section><h2>04 &nbsp; Check the gap</h2>
+<p>Use the reviewed AI pitch score and the organizer’s approved gap limit. Leave this step pending if either is unavailable.</p>
+<div class="row"><label>AI pitch score · 1 to 5<input type="number" min="1" max="5" step="any" required id="ai"></label>
+<label>Gap limit · 0 to 4 points<input type="number" min="0" max="4" step="any" required id="limit"></label></div>
+<p id="gap" aria-live="polite"></p>
+<label>Judge reason for the difference<textarea id="reason" maxlength="2000" placeholder="Identify the specific evidence that explains your decision."></textarea></label>
+<div class="buttons"><button type="submit">Download judge record</button><button type="button" class="secondary" id="edit">Edit ratings</button></div>
+</section></fieldset>
+<p id="msg" role="status" aria-live="polite"></p></form>
+<small>Delivery stays separate from the pitch module. The lead must validate the exported JSON against the official inputs. Closing this page clears unsaved work.</small></main>
+<script>
+"use strict";
+const rubric={"pitch": [["The audience cannot identify a coherent problem or solution.", "Only feature slogans appear, with no task or result."], ["The pitch states a goal but leaves the workflow or main claim unclear.", "A dashboard is shown without an action or observable outcome."], ["Problem, action and result are understandable, with gaps in claim support.", "A booking works in the demo but a scale claim lacks a test."], ["A clear sequence demonstrates the key claims and distinguishes limits.", "The demo shows two competing bookings and labels load testing as future work."], ["A concise narrative substantiates material claims and explains counterexamples.", "The speaker traces success and failure, reconciles measurements and names scope limits."]], "delivery": [["The live explanation does not connect the problem to a demonstrable action.", "The audience cannot tell what was attempted."], ["The goal is audible or visible but transitions obscure the result.", "The presenter skips the action that changes the screen."], ["The audience can follow the core task and its result.", "The presenter identifies the problem, performs a booking and points out the result."], ["The presenter guides the audience through evidence and limits.", "The presenter explains a rejected booking and what the test did not cover."], ["The presenter makes complex evidence easy to follow and handles exceptions precisely.", "The presenter revisits an unexpected result and explains the tradeoff within the allotted time."]]};
+const $=id=>document.getElementById(id);
+let locked=null;
+function tell(text,ok=false){$("msg").textContent=text;$("msg").className=ok?"good":"";}
+for (const key of ["pitch","delivery"]) {
+ const box=$(key), ratings=rubric[key];
+ box.innerHTML='<fieldset><legend>'+(key==="pitch"?"01 &nbsp; Pitch content":"02 &nbsp; Live delivery")+'</legend><p class="hint">'+(key==="pitch"?"Judge structure, clarity and how well claims match the demo.":"Judge how well the presenter guides the audience. Ignore accent, polish and speaking style.")+'</p><div class="choices"></div><div class="selection" aria-live="polite">Choose a level from 1 to 5.</div><details><summary>Read all five anchors</summary><ol></ol></details></fieldset>';
+ ratings.forEach(([text,example],i)=>{
+  const l=document.createElement("label"), r=document.createElement("input"), s=document.createElement("span");
+  r.type="radio";r.name=key;r.value=String(i+1);r.required=true;
+  r.setAttribute("aria-label",String(i+1)+". "+text);s.textContent=i+1;
+  r.onchange=()=>box.querySelector(".selection").textContent=text+"  Example: "+example;
+  l.append(r,s);box.querySelector(".choices").append(l);
+  const li=document.createElement("li");li.textContent=text+" Example: "+example;box.querySelector("ol").append(li);
+ });
+}
+function setLocked(state){
+ $("initial").disabled=state;$("comparison").disabled=!state;$("comparison").hidden=!state;
+ tell(""); if(state){$("ai").focus();}else{locked=null;$("ai").value="";$("limit").value="";$("reason").value="";$("gap").textContent="";$("team").focus();}
+}
+$("lock").onclick=()=>{
+ if(!$("card").reportValidity())return;
+ if(!$("justification").value.trim()){tell("Enter an observation before continuing.");$("justification").focus();return;}
+ const values=new FormData($("card"));
+ locked={team:$("team").value,judge:$("judge").value,pitch:Number(values.get("pitch")),delivery:Number(values.get("delivery")),timestamp:$("timestamp").value,justification:$("justification").value.trim()};
+ setLocked(true);
+};
+$("edit").onclick=()=>setLocked(false);
+function checkGap(){
+ const ai=$("ai").valueAsNumber,limit=$("limit").valueAsNumber;
+ if(!locked || !Number.isFinite(ai) || !Number.isFinite(limit) || ai<1 || ai>5 || limit<0 || limit>4){
+   $("gap").textContent="Enter valid comparison values.";return false;
+ }
+ const gap=Math.abs(ai-locked.pitch),need=gap>limit;
+ $("gap").textContent="Gap of "+Number(gap.toFixed(6))+" points. "+(need?"A written reason is required.":"A reason is optional.");
+ $("reason").required=need;
+ return !need || $("reason").value.trim().length>0;
+}
+$("ai").oninput=checkGap;$("limit").oninput=checkGap;
+$("card").onsubmit=event=>{
+ event.preventDefault();
+ if(!locked){$("lock").click();return;}
+ if(!checkGap()){tell("Resolve the comparison and enter any required reason.");return;}
+ const record={...locked,reason:$("reason").value.trim()};
+ const link=document.createElement("a");
+ link.href=URL.createObjectURL(new Blob([JSON.stringify(record,null,2)],{type:"application/json"}));
+ link.download=record.team.slice(-3)+"-"+record.judge+"-pitch.json";document.body.append(link);link.click();link.remove();
+ setTimeout(()=>URL.revokeObjectURL(link.href),2000);tell("Download requested. Verify the saved record before closing.",true);
+};
+</script></body></html>

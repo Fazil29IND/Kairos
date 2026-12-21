@@ -1,0 +1,11 @@
+{
+  "mode": "live local inference",
+  "freeze": "a94668dbd0cb5c63176f906535021960a3722f4f868b0135fa8683adbcf60d7f",
+  "head": "d44818b3442140933730521f74e750d7df8403943f8ed92d4375f2465cff8377",
+  "verified_records": 20,
+  "accepted": 12,
+  "reported_tokens": 10725,
+  "tests": 27,
+  "event_calibration": "pending",
+  "event_ranking": null
+}

@@ -1,0 +1,81 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "score",
+    "justification",
+    "citations",
+    "confidence",
+    "readings",
+    "basis"
+  ],
+  "properties": {
+    "score": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 5
+    },
+    "justification": {
+      "type": "string",
+      "minLength": 1
+    },
+    "citations": {
+      "type": "array",
+      "minItems": 2,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "pattern": "^[A-Z][A-Z0-9]*$"
+      }
+    },
+    "confidence": {
+      "enum": [
+        "low",
+        "medium",
+        "high"
+      ]
+    },
+    "basis": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string"
+      }
+    },
+    "readings": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "problem",
+          "action",
+          "slogan",
+          "outcome"
+        ],
+        "properties": {
+          "problem": {
+            "type": "number",
+            "minimum": -1.000001,
+            "maximum": 1.000001
+          },
+          "action": {
+            "type": "number",
+            "minimum": -1.000001,
+            "maximum": 1.000001
+          },
+          "slogan": {
+            "type": "number",
+            "minimum": -1.000001,
+            "maximum": 1.000001
+          },
+          "outcome": {
+            "type": "number",
+            "minimum": -1.000001,
+            "maximum": 1.000001
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,90 @@
+{
+  "policy": {
+    "weights": {
+      "codebase": null,
+      "architecture": null,
+      "security": null,
+      "performance": null,
+      "design": null,
+      "idea": null,
+      "pitch": null
+    },
+    "ai_percent": null,
+    "gap_limit": null
+  },
+  "projects": [
+    {
+      "team": "Team #000",
+      "evidence": {
+        "A1": {
+          "kind": "",
+          "where": "",
+          "text": ""
+        }
+      },
+      "modules": {
+        "codebase": {
+          "score": null,
+          "justification": "",
+          "citations": [],
+          "confidence": null,
+          "status": "review"
+        },
+        "architecture": {
+          "score": null,
+          "justification": "",
+          "citations": [],
+          "confidence": null,
+          "status": "review"
+        },
+        "security": {
+          "score": null,
+          "justification": "",
+          "citations": [],
+          "confidence": null,
+          "status": "review"
+        },
+        "performance": {
+          "score": null,
+          "justification": "",
+          "citations": [],
+          "confidence": null,
+          "status": "review"
+        },
+        "design": {
+          "score": null,
+          "justification": "",
+          "citations": [],
+          "confidence": null,
+          "status": "review"
+        },
+        "idea": {
+          "score": null,
+          "justification": "",
+          "citations": [],
+          "confidence": null,
+          "status": "review"
+        },
+        "pitch": {
+          "score": null,
+          "justification": "",
+          "citations": [],
+          "confidence": null,
+          "status": "review"
+        }
+      },
+      "judges": {},
+      "reasons": {
+        "J001": {
+          "codebase": "",
+          "architecture": "",
+          "security": "",
+          "performance": "",
+          "design": "",
+          "idea": "",
+          "pitch": ""
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "event_id": "",
+  "external_storage_verified": false,
+  "independent_head_copy": false,
+  "organizer_freeze_approved": false,
+  "modules": {
+    "codebase": null,
+    "architecture": null,
+    "security": null,
+    "performance": null,
+    "design": null,
+    "idea": null,
+    "pitch": null
+  }
+}

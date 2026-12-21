@@ -1,0 +1,54 @@
+{
+  "query": "School kitchens list surplus meals. Local shelters can request donated food. A volunteer reserves each pickup, and a second driver is prevented from taking the same job.",
+  "corpus_sha256": "b028295b0a1ef9a8a472d92c38dd52752345c8c2b926185d0eb3952fac225ad3",
+  "hits": [
+    {
+      "id": "H01",
+      "kind": "past_hackathon",
+      "title": "Pantry Share",
+      "summary": "School and household surplus food listings, volunteer collection and a map to coordinate local distribution.",
+      "url": "https://devpost.com/software/pantry-share",
+      "cosine": 0.66172
+    },
+    {
+      "id": "H02",
+      "kind": "past_hackathon",
+      "title": "Surplus",
+      "summary": "Restaurants post extra food and volunteers deliver donations to shelters. The platform tracks delivery and community outcomes.",
+      "url": "https://devpost.com/software/surplus-k9724h",
+      "cosine": 0.599526
+    },
+    {
+      "id": "R02",
+      "kind": "public_repo",
+      "title": "Food Rescue",
+      "summary": "A volunteer reserves a food donation for pickup. The app tracks location and records pickup confirmation with a code and photo.",
+      "url": "https://github.com/prernatyagii/food-rescue",
+      "cosine": 0.562001
+    },
+    {
+      "id": "R03",
+      "kind": "public_repo",
+      "title": "FeedForward",
+      "summary": "Dashboard interfaces for a food donor, a shelter and a driver with a simulated rescue journey and activity counters.",
+      "url": "https://github.com/ishann-j/FeedForward",
+      "cosine": 0.458155
+    },
+    {
+      "id": "R01",
+      "kind": "public_repo",
+      "title": "SecondServe",
+      "summary": "Match food to an organization that can arrive before expiry. Allow only the first recipient to accept a donation.",
+      "url": "https://github.com/ronitover/Second-Serve",
+      "cosine": 0.451659
+    },
+    {
+      "id": "H03",
+      "kind": "past_hackathon",
+      "title": "FoodLink",
+      "summary": "A mobile exchange connects donors with recipients and uses images to identify food and estimate nutrition.",
+      "url": "https://devpost.com/software/foodlink-tidal-tamu-hackathon-project-25",
+      "cosine": 0.333239
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+# Local inference assets and generated evidence
+/models/
+/runtime/
+/runs/
+/.venv/
+/files.sha256
+/Hackathon Evaluation Engine Plan.pdf
+/Kairos_Scoring_Review.zip
+/HOW_TO_USE.local.md
+# Python and notebooks
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ipynb_checkpoints/
+.coverage
+htmlcov/
+# Local configuration and credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store

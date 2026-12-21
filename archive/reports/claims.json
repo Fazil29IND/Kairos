@@ -1,0 +1,27 @@
+[
+  {
+    "source": "S2L4",
+    "quote": "Only one driver can reserve a pickup.",
+    "checks": {
+      "D1": "supports"
+    },
+    "status": "supported",
+    "demo_support": true,
+    "review": false,
+    "locators": {
+      "S2L4": "deck.pdf:p2:L4",
+      "D1": "demo.log:L1"
+    }
+  },
+  {
+    "source": "S2L5",
+    "quote": "We support one million simultaneous requests.",
+    "checks": {},
+    "status": "unverified",
+    "demo_support": false,
+    "review": true,
+    "locators": {
+      "S2L5": "deck.pdf:p2:L5"
+    }
+  }
+]

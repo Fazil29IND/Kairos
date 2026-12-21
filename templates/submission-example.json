@@ -1,0 +1,33 @@
+{
+  "team": "Team #001",
+  "recording": "pitch.wav",
+  "language": "en",
+  "anonymization_verified": true,
+  "flags": [
+    "synthetic_only"
+  ],
+  "summary": "School kitchens list surplus meals. Local shelters can request donated food. A volunteer reserves each pickup, and a second driver is prevented from taking the same job.",
+  "observations": {
+    "D1": {
+      "kind": "demo",
+      "where": "demo.log:L1",
+      "text": "Job 7, two sequential attempts: driver 1 reserved, driver 2 rejected."
+    }
+  },
+  "claims": [
+    {
+      "source": "S2L4",
+      "quote": "Only one driver can reserve a pickup.",
+      "checks": {
+        "D1": "supports"
+      }
+    },
+    {
+      "source": "S2L5",
+      "quote": "We support one million simultaneous requests.",
+      "checks": {}
+    }
+  ],
+  "verified": {},
+  "disagreement_limit": null
+}
