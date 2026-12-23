@@ -12,11 +12,20 @@ publish = false
 [dependencies]
 kairos-core = { path = "crates/kairos-core" }
 axum = "0.8"
-tower = "0.5"
-tokio = { version = "1", features = ["macros", "net", "rt-multi-thread"] }
+reqwest = { version = "0.13", default-features = false, features = ["json", "rustls-no-provider"] }
+rustls = { version = "0.23", default-features = false, features = ["ring", "std", "tls12"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["preserve_order"] }
+tokio = { version = "1", features = ["macros", "net", "process", "rt-multi-thread", "signal", "sync", "time"] }
 tower-http = { version = "0.6", features = ["fs", "set-header"] }
-vercel_runtime = { version = "2", features = ["axum"] }
+url = "2.5"
 
 [[bin]]
-name = "axum"
-path = "api/axum.rs"
+name = "server"
+path = "src/bin/server/main.rs"
+
+[profile.release]
+opt-level = 3
+codegen-units = 1
+lto = "thin"
+strip = "symbols"

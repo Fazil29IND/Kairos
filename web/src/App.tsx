@@ -91,7 +91,8 @@ const pages = [
         note: 'Close on HOLD. Show the pending gold data, independent bias review, organizer decisions and event integration still required.',
     },
 ]
-const current = () => pages.findIndex((p) => p.path === location.pathname)
+const normalizePath = (path: string) => path.replace(/\/+$/, '') || '/'
+const current = () => pages.findIndex((p) => p.path === normalizePath(location.pathname))
 export default function App() {
     const [index, setIndex] = useState(current)
     const [dark, setDark] = useState(() => localStorage.getItem('kairos-theme') === 'dark')

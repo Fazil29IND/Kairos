@@ -14,20 +14,39 @@ permissions:
 
 jobs:
   presentation:
-    name: Presentation build and rehearsal
+    name: Localhost server build and rehearsal
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: clippy
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
           cache: npm
           cache-dependency-path: web/package-lock.json
+      - name: Verify demo asset hashes match frozen sources
+        run: |
+          python3 -c '
+          import hashlib, pathlib, sys
+          pairs = [
+            ("web/public/demo/deck.pdf", "data/pilot_fixture/deck.pdf"),
+            ("web/public/demo/pitch.wav", "data/pilot_fixture/pitch.wav"),
+            ("web/public/demo/Kairos_Scoring_Review.pdf", "docs/Kairos_Scoring_Review.pdf"),
+          ]
+          for a, b in pairs:
+            if hashlib.sha256(pathlib.Path(a).read_bytes()).digest() != hashlib.sha256(pathlib.Path(b).read_bytes()).digest():
+              sys.exit(f"Demo asset mismatch: {a} != {b}")
+          print("Demo assets match sources")
+          '
       - run: cargo test --locked
-      - run: cargo build --locked --bin axum --bin server
+      - run: cargo clippy --workspace --all-targets --locked -- -D warnings
+      - run: cargo build --locked --bin server
       - run: npm --prefix web ci
       - run: npm --prefix web run build
+      - run: npm --prefix web run typecheck:tests
       - run: npx playwright install --with-deps chromium
         working-directory: web
       - run: npm --prefix web test
@@ -67,7 +86,7 @@ jobs:
           PYTHONUTF8: '1'
         run: python -B tools/check_repo.py
 
-      - name: Run unit test suite
+      - name: Run unit test suite (Tier 1/2 + mocked dual-LLM tests)
         env:
           PYTHONPATH: ${{ matrix.pythonpath }}
           PYTHONDONTWRITEBYTECODE: '1'

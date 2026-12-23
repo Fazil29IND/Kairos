@@ -1,7 +1,12 @@
 import { useState, type FormEvent } from 'react'
 import { Download, LockKeyhole } from 'lucide-react'
 import { Alert, Load, Next, Tabs, Tag, Title } from '../components/UI'
-import { request, type Pilot, type Rubric } from '../api/client'
+import {
+    request,
+    useDebouncedValue,
+    type Pilot,
+    type Rubric,
+} from '../api/client'
 
 type Locked = {
     team: string
@@ -281,6 +286,22 @@ function MathLab() {
     const ready = values.flat().every((v) => v !== '')
     const matrix = { 'Team #001': row(values, 1), 'Team #002': row(values, 2) }
     const weights = row(values, 0)
+    const debouncedNorm = useDebouncedValue(
+        ready ? { operation: 'normalize', matrix, weights } : null,
+        250,
+    )
+    const blendReady = blend.every((v) => v !== '')
+    const debouncedBlend = useDebouncedValue(
+        blendReady
+            ? {
+                  operation: 'blend',
+                  ai: Number(blend[0]),
+                  judges: Number(blend[1]),
+                  ai_percent: Number(blend[2]),
+              }
+            : null,
+        250,
+    )
     function sample() {
         set([20, 15, 15, 10, 10, 20, 10].map((w, i) => [String(w), '1', i === 5 ? '5' : '1']))
         setBlend(['25', '75', '40'])
@@ -363,11 +384,8 @@ function MathLab() {
                         )}
                         %
                     </p>
-                    {ready ? (
-                        <Load<{ result: Normalized }>
-                            path="ws8/simulate"
-                            body={{ operation: 'normalize', matrix, weights }}
-                        >
+                    {ready && debouncedNorm ? (
+                        <Load<{ result: Normalized }> path="ws8/simulate" body={debouncedNorm}>
                             {({ result }) => (
                                 <div className="inset stack" aria-live="polite">
                                     {Object.values(result).map((r, i) => (
@@ -411,15 +429,10 @@ function MathLab() {
                             />
                         </label>
                     ))}
-                    {blend.every((v) => v !== '') ? (
+                    {blendReady && debouncedBlend ? (
                         <Load<{ result: { blended: number } }>
                             path="ws8/simulate"
-                            body={{
-                                operation: 'blend',
-                                ai: Number(blend[0]),
-                                judges: Number(blend[1]),
-                                ai_percent: Number(blend[2]),
-                            }}
+                            body={debouncedBlend}
                         >
                             {({ result }) => (
                                 <div className="inset" role="status">
@@ -440,11 +453,34 @@ function MathLab() {
         </>
     )
 }
+function parseSeries(raw: string): number[] | null {
+    const tokens = raw
+        .split(/[ ,]+/)
+        .map((t) => t.trim())
+        .filter(Boolean)
+    if (tokens.length === 0) return []
+    const nums = tokens.map(Number)
+    if (nums.some((n) => !Number.isFinite(n) || n < 1 || n > 5)) return null
+    return nums
+}
 function Calibration() {
     const [a, setA] = useState(''),
         [b, setB] = useState('')
-    const parse = (s: string) => s.trim().split(/[ ,]+/).map(Number)
-    const [x, y] = [parse(a), parse(b)]
+    const x = parseSeries(a)
+    const y = parseSeries(b)
+    const hasInput = a.trim().length > 0 && b.trim().length > 0
+    const validationError = !hasInput
+        ? null
+        : x === null || y === null
+          ? 'Enter numbers between 1 and 5 separated by commas or spaces.'
+          : x.length < 2 || y.length < 2
+            ? 'Enter at least two scores in each series.'
+            : x.length !== y.length
+              ? `Series lengths must match (${x.length} vs ${y.length}).`
+              : null
+    const validPair =
+        hasInput && !validationError && x !== null && y !== null ? { x, y } : null
+    const debouncedPair = useDebouncedValue(validPair, 250)
     return (
         <section className="card stack">
             <div className="row">
@@ -464,15 +500,16 @@ function Calibration() {
                     Series B<input value={b} onChange={(e) => setB(e.target.value)} />
                 </label>
             </div>
-            {a && b && (
+            {validationError && <Alert>{validationError}</Alert>}
+            {validPair && debouncedPair && (
                 <Load<{ result: { mae: number; spearman: number | null } }>
                     path="ws8/simulate"
-                    body={{ operation: 'correlation', x, y }}
+                    body={{ operation: 'correlation', ...debouncedPair }}
                 >
                     {({ result: r }) => (
                         <div className="two">
                             <svg
-                                viewBox="0 0 260 205"
+                                viewBox="0 0 260 214"
                                 className="w-full max-h-72"
                                 role="img"
                                 aria-label="Matched scores. Series A horizontal and B vertical."
@@ -483,14 +520,14 @@ function Calibration() {
                                             d={
                                                 'M' +
                                                 n * 46 +
-                                                ' 12 V170 M46 ' +
-                                                (210 - 40 * n) +
+                                                ' 18 V178 M46 ' +
+                                                (218 - 40 * n) +
                                                 ' H230'
                                             }
                                         />
                                         <text
                                             x={n * 46}
-                                            y="191"
+                                            y="199"
                                             stroke="none"
                                             fill="currentColor"
                                             fontSize="11"
@@ -499,7 +536,7 @@ function Calibration() {
                                         </text>
                                         <text
                                             x="26"
-                                            y={214 - 40 * n}
+                                            y={222 - 40 * n}
                                             stroke="none"
                                             fill="currentColor"
                                             fontSize="11"
@@ -508,11 +545,11 @@ function Calibration() {
                                         </text>
                                     </g>
                                 ))}
-                                {x.map((v, i) => (
+                                {debouncedPair.x.map((v, i) => (
                                     <circle
                                         key={i}
                                         cx={v * 46}
-                                        cy={210 - 40 * y[i]}
+                                        cy={218 - 40 * debouncedPair.y[i]}
                                         r="5"
                                         fill="var(--accent)"
                                         opacity=".75"

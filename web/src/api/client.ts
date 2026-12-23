@@ -120,6 +120,59 @@ export type Health = {
     digests: Record<string, string>
     mode: string
 }
+export type ProviderSummary = {
+    configured: boolean
+    id?: string
+    provider?: string
+    model?: string
+    embed_model?: string | null
+    loopback?: boolean
+    has_key?: boolean
+}
+export type LlmStatus = {
+    event_status: 'HOLD'
+    default_mode: 'replay' | 'local' | 'api' | 'hybrid'
+    allow_external_api: boolean
+    timeout_secs: number
+    max_passages: number
+    runs_per_model: number
+    local: {
+        l1_gguf: { configured: boolean; models: string[]; method: string }
+        l2_http: ProviderSummary
+    }
+    api: { primary: ProviderSummary; secondary: ProviderSummary }
+    hybrid_ready: boolean
+    warnings: string[]
+}
+export type LlmModelOutcome = {
+    id: string
+    backend: string
+    provider: string
+    model: string
+    method: string
+    api_parity: boolean
+    result: Evaluation
+}
+export type LlmEvalResult = {
+    event_status: 'HOLD'
+    mode: string
+    quarantined: boolean
+    outbound_called: boolean
+    api_parity?: boolean
+    eligible_score: null
+    model_gap?: number | null
+    flags: string[]
+    models: LlmModelOutcome[]
+}
+
+export function useDebouncedValue<T>(value: T, delayMs = 250): T {
+    const [debounced, setDebounced] = useState(value)
+    useEffect(() => {
+        const timer = setTimeout(() => setDebounced(value), delayMs)
+        return () => clearTimeout(timer)
+    }, [value, delayMs])
+    return debounced
+}
 
 export async function request<T>(path: string, body?: unknown, signal?: AbortSignal): Promise<T> {
     const response = await fetch('/api/' + path, {

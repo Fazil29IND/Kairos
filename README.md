@@ -28,19 +28,27 @@
 
 ---
 
-## Presentation website
+## Localhost Presentation & Dual-LLM Explorer
 
-**HOLD · Advisory only.** The eight-chapter [presentation guide](docs/Presentation.md) covers the v1 failure, the synthetic pilot, the v3 cohort, interactive labs and pending release gates. The React interface uses a shared Rust/Axum API. Its embedded snapshots work without Python, model downloads or access to local run folders.
+**HOLD · Advisory only.** Run directly from a GitHub clone on `http://127.0.0.1:3001/` — no cloud deployment required. The eight-chapter [presentation guide](docs/Presentation.md) covers the v1 failure, the synthetic pilot, the v3 cohort, interactive labs, and pending release gates.
 
-From the repository root with Node.js 24 and stable Rust installed, run
+From the repository root with Node.js 24 and stable Rust installed:
 
-```sh
-npm --prefix web ci
-npm --prefix web run build
-cargo run --locked --bin server
+```powershell
+# Windows (builds web/dist if needed and launches http://127.0.0.1:3001/)
+.\Kairos.ps1 web
 ```
 
-Open [the local explorer](http://127.0.0.1:3001/). Select **Present**, then use the arrow keys to move between chapters and **N** to toggle notes.
+```sh
+# Linux / macOS
+./scripts/start.sh
+```
+
+Select **Present**, then use the arrow keys to move between chapters and **N** to toggle notes.
+
+- **Default (`replay`):** Zero model downloads, zero API keys, zero outbound traffic.
+- **Local LLM (`local`):** Supports both **L1** pinned GGUF models (`Qwen3-0.6B` + `SmolLM2-360M` via `llama-cpp-python`) and **L2** loopback OpenAI-compatible servers (Ollama / LM Studio / `llama-server`).
+- **Cloud API LLM (`api`) & Hybrid (`hybrid`):** Copy [`.env.example`](.env.example) to `.env.local` (gitignored), configure `openai_compat` (OpenAI / OpenRouter / Groq / etc.), `gemini`, or `anthropic`, and explicitly set `KAIROS_ALLOW_EXTERNAL_API=1`. Keys remain strictly server-side; quarantined text is never sent to any external API; results are stamped `api_parity: false` and `HOLD`.
 
 ## Verified Review Highlights
 
@@ -245,16 +253,17 @@ The operational `score` and `real-cohort` commands use the revised **`evidence-r
 │   ├── dependabot.yml                 # Monthly pip & GitHub Actions update checks
 │   ├── ISSUE_TEMPLATE/                # Bug, scoring-discrepancy & feature YAML forms
 │   └── workflows/tests.yml            # Win + Ubuntu CI: check_repo.py + 86 unit tests
-├── Kairos.ps1                         # Windows single-entry CLI launcher
+├── .env.example                       # Blank localhost + dual-LLM config template
+├── Kairos.ps1                         # Windows single-entry CLI & localhost launcher
+├── scripts/start.sh                   # Linux/macOS localhost launcher
 ├── Kairos Explanation.md              # Full architecture, math, module map & findings
 ├── Cargo.toml, Cargo.lock             # Rust workspace and locked dependencies
-├── api/axum.rs                        # Vercel function
-├── crates/kairos-core/                # Shared router, deterministic rules and parity tests
-├── src/bin/server.rs                  # Loopback API and production SPA server
+├── crates/kairos-core/                # Pure deterministic router, rules and parity tests
+├── src/bin/server/                    # Loopback SPA/API server + dual-LLM client (L1/L2/API/hybrid)
+├── src/llm/                           # Tier 3 Python dual-LLM CLI, adapters & L1 bridge
 ├── web/                               # Vite, React, TypeScript, Tailwind and Playwright
 ├── web-data/                          # Five exported synthetic snapshots
-├── vercel.json, .vercelignore         # Deployment configuration and upload filter
-├── docs/Presentation.md               # Rehearsal, reproduction and API guide
+├── docs/Presentation.md               # Localhost, dual-LLM, rehearsal and API guide
 ├── README.md                          # Repository front page (this file)
 ├── pyproject.toml                     # Python 3.13 metadata, extras (live, audit) & ruff config
 ├── requirements.txt                   # Core replay & test dependencies (5 pinned packages)
@@ -279,7 +288,7 @@ The operational `score` and `real-cohort` commands use the revised **`evidence-r
 │   ├── ws78/                          # Tier 2 operational WS7/WS8 modules (13 files)
 │   └── cli/                           # CLI entry points (validate_cohort.py = T1; 12 = T2)
 ├── templates/                         # Blank zero-assumption JSON templates & schema (11 files)
-├── tests/                             # Automated unittest suite (12 files, 86 tests)
+├── tests/                             # Automated unittest suite (86 Tier 1/2 + mocked LLM tests)
 └── tools/
     ├── check_repo.py                  # Cross-platform clean-clone verifier (used in CI)
     ├── final_check.py                 # Full local installation audit (needs runs/ + PyMuPDF + Node)
@@ -295,7 +304,7 @@ The operational `score` and `real-cohort` commands use the revised **`evidence-r
 Every push and pull request runs `.github/workflows/tests.yml` across **Windows (`windows-latest`)** and **Linux (`ubuntu-latest`)**:
 
 1. `python -B tools/check_repo.py` — validates all Tier 1 SHA-256 digests, all 3 `archive/` audit chains, Python compilation across `src/`, `tests/`, and `tools/`, strict JSON/JSONL parsing (rejecting duplicate keys and `NaN`/`Infinity`), `nbformat` v4 notebook schemas, all relative Markdown links (rejecting missing or gitignored targets), and secret/local-path hygiene.
-2. `python -m unittest discover -s tests -v` — executes all **86** unit & regression tests with `PYTHONDONTWRITEBYTECODE=1` and `PYTHONUTF8=1`.
+2. `python -m unittest discover -s tests -v` — executes all **86** Tier 1/2 unit & regression tests plus the mocked Tier 3 dual-LLM tests (`tests/test_llm.py`, zero live keys) with `PYTHONDONTWRITEBYTECODE=1` and `PYTHONUTF8=1`.
 
 ---
 

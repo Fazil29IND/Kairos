@@ -124,12 +124,27 @@ async fn screen(req: Input<Text>) -> Output {
     ))
 }
 
+pub fn valid_allowed_origin(raw: &str) -> Option<String> {
+    let trimmed = raw.trim().trim_end_matches('/');
+    let rest = trimmed.strip_prefix("https://")?;
+    if rest.is_empty()
+        || rest.contains('/')
+        || rest.contains('?')
+        || rest.contains('#')
+        || rest.contains('@')
+        || rest.chars().any(char::is_whitespace)
+    {
+        return None;
+    }
+    Some(trimmed.to_owned())
+}
+
 pub fn router() -> Router {
-    // Same-origin only unless a single explicit browser origin is configured.
+    // Same-origin only unless a single explicit HTTPS origin is configured.
     let mut cors = CorsLayer::new();
     if let Ok(origin) = std::env::var("ALLOWED_ORIGIN")
-        && origin.starts_with("https://")
-        && let Ok(value) = origin.parse::<HeaderValue>()
+        && let Some(clean) = valid_allowed_origin(&origin)
+        && let Ok(value) = clean.parse::<HeaderValue>()
     {
         cors = cors
             .allow_origin(value)

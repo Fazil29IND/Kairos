@@ -1,31 +1,9 @@
-"""Package the Windows rehearsal build or the minimal Vercel source tree."""
-import argparse
+"""Package the offline Windows localhost rehearsal build."""
 from pathlib import Path
 from zipfile import ZIP_DEFLATED, ZipFile
 
 ROOT = Path(__file__).resolve().parents[1]
 PUBLIC = ["mark.svg", "demo/pitch.wav", "demo/deck.pdf", "demo/Kairos_Scoring_Review.pdf"]
-
-
-def source_bundle():
-    output = ROOT / "rehearsal/Kairos-vercel-source.zip"
-    required = [
-        ".vercelignore", "Cargo.lock", "Cargo.toml", "api/axum.rs", "vercel.json",
-        "crates/kairos-core/Cargo.toml", "src/bin/server.rs",
-        "archive/reports/pilot.lock.json", "archive/reports/summary.json", "archive/reports/audit.jsonl",
-        "web/package.json", "web/package-lock.json", "web/index.html", "web/tsconfig.json",
-        "web/vite.config.ts", "web-data/pilot.json", "web-data/rubric.json",
-        "web-data/benchmarks.json", "web-data/cohort_comparison.json", "web-data/v1_probe.json",
-    ]
-    files = [ROOT / name for name in required] + [ROOT / "web/public" / name for name in PUBLIC]
-    files.extend((ROOT / "crates/kairos-core/src").glob("*.rs"))
-    files.extend(p for p in (ROOT / "web/src").rglob("*") if p.suffix in {".css", ".ts", ".tsx"})
-    if any(not p.is_file() or p.resolve() != p or ".local." in p.name for p in files):
-        raise SystemExit("Unexpected or missing build input. Review the source list.")
-    with ZipFile(output, "w", ZIP_DEFLATED) as archive:
-        for path in sorted(files):
-            archive.write(path, path.relative_to(ROOT).as_posix())
-    return output
 
 
 def offline_bundle():
@@ -50,10 +28,8 @@ def offline_bundle():
 
 
 def main():
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--source", action="store_true", help="Package only the Vercel build inputs")
     (ROOT / "rehearsal").mkdir(exist_ok=True)
-    output = source_bundle() if parser.parse_args().source else offline_bundle()
+    output = offline_bundle()
     print(output.relative_to(ROOT), output.stat().st_size)
 
 

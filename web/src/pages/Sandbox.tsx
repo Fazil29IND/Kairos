@@ -1,11 +1,15 @@
 import { useState } from 'react'
 import { RotateCcw } from 'lucide-react'
-import { Load, Next, Tabs, Tag, Title } from '../components/UI'
+import { Alert, Load, Next, Tabs, Tag, Title } from '../components/UI'
 import {
+    request,
     roles,
+    useRequest,
     type Area,
     type Claim,
     type Evaluation,
+    type LlmEvalResult,
+    type LlmStatus,
     type Registry,
     type Role,
     type Rubric,
@@ -97,6 +101,186 @@ function scenario(area: Area, selected: Choice[], flags: Options, relation: stri
     }
     return { area, evidence, claims, verified, readings }
 }
+type ReaderTab = 'Deterministic' | 'Local LLM' | 'API LLM' | 'Hybrid'
+const readerTabs: ReaderTab[] = ['Deterministic', 'Local LLM', 'API LLM', 'Hybrid']
+
+function LiveReaderPanel({ input }: { input: ReturnType<typeof scenario> }) {
+    const [tab, setTab] = useState<ReaderTab>('Deterministic')
+    const [localEngine, setLocalEngine] = useState<'l1' | 'l2'>('l2')
+    const [method, setMethod] = useState<'structured' | 'embedding'>('structured')
+    const [busy, setBusy] = useState(false)
+    const [error, setError] = useState<string | null>(null)
+    const [result, setResult] = useState<LlmEvalResult | null>(null)
+    const { data: status } = useRequest<LlmStatus>('llm/status')
+
+    const mode =
+        tab === 'Local LLM'
+            ? 'local'
+            : tab === 'API LLM'
+              ? 'api'
+              : tab === 'Hybrid'
+                ? 'hybrid'
+                : 'replay'
+    const l1Ok = Boolean(status?.local.l1_gguf.configured)
+    const l2Ok = Boolean(status?.local.l2_http.configured)
+    const apiOk = Boolean(status?.api.primary.configured)
+    const extOk = Boolean(status?.allow_external_api)
+    const localOk = localEngine === 'l1' ? l1Ok : l2Ok
+    const canRun =
+        mode === 'local'
+            ? localOk
+            : mode === 'api'
+              ? apiOk && extOk
+              : mode === 'hybrid'
+                ? localOk && apiOk && extOk
+                : false
+
+    async function runLive() {
+        if (mode === 'replay') return
+        setBusy(true)
+        setError(null)
+        setResult(null)
+        try {
+            const out = await request<LlmEvalResult>('llm/evaluate', {
+                mode,
+                ...(mode === 'local' || mode === 'hybrid' ? { local_engine: localEngine } : {}),
+                ...(mode !== 'local' || localEngine === 'l2' ? { method } : {}),
+                evaluation: input,
+            })
+            setResult(out)
+        } catch (e) {
+            setError((e as Error).message)
+        } finally {
+            setBusy(false)
+        }
+    }
+
+    return (
+        <section className="card stack">
+            <div className="row">
+                <h2>Reader backend</h2>
+                <Tag warn={mode !== 'replay'}>
+                    {mode === 'replay' ? 'Deterministic · Local' : 'HOLD · Advisory only'}
+                </Tag>
+            </div>
+            <Tabs
+                label="Reader mode"
+                items={readerTabs}
+                value={tab}
+                onChange={(next) => {
+                    setTab(next)
+                    setError(null)
+                    setResult(null)
+                }}
+            />
+            {mode === 'replay' ? (
+                <p className="hint">
+                    Runs entirely locally using your assigned role sliders and pure Rust rubric
+                    rules. Zero network calls and zero API keys required.
+                </p>
+            ) : (
+                <div className="stack">
+                    {(mode === 'api' || mode === 'hybrid') && (
+                        <Alert>
+                            External API mode sends clean, non-quarantined passages to your
+                            configured provider from this localhost server. API keys stay
+                            server-side in <code>.env.local</code>. Synthetic or approved inputs
+                            only.
+                        </Alert>
+                    )}
+                    <div className="flex flex-wrap gap-3 items-center">
+                        {(mode === 'local' || mode === 'hybrid') && (
+                            <label className="flex items-center gap-2">
+                                Local engine
+                                <select
+                                    value={localEngine}
+                                    onChange={(e) => setLocalEngine(e.target.value as 'l1' | 'l2')}
+                                >
+                                    <option value="l2">
+                                        L2 HTTP (Ollama / LM Studio){l2Ok ? '' : ' — unconfigured'}
+                                    </option>
+                                    <option value="l1">
+                                        L1 GGUF (Qwen3 + SmolLM2){l1Ok ? '' : ' — unconfigured'}
+                                    </option>
+                                </select>
+                            </label>
+                        )}
+                        {(mode !== 'local' || localEngine === 'l2') && (
+                            <label className="flex items-center gap-2">
+                                Method
+                                <select
+                                    value={method}
+                                    onChange={(e) =>
+                                        setMethod(e.target.value as 'structured' | 'embedding')
+                                    }
+                                >
+                                    <option value="structured">Structured role JSON</option>
+                                    <option value="embedding">Embedding centroid cosine</option>
+                                </select>
+                            </label>
+                        )}
+                        <button
+                            className="btn primary"
+                            disabled={!canRun || busy}
+                            onClick={runLive}
+                        >
+                            {busy ? 'Running…' : 'Run live evaluation'}
+                        </button>
+                    </div>
+                    {!canRun && status && (
+                        <p className="hint">
+                            Configure <code>.env.local</code> (copy from <code>.env.example</code>)
+                            and restart the localhost server.{' '}
+                            {(mode === 'api' || mode === 'hybrid') && !extOk
+                                ? 'Set KAIROS_ALLOW_EXTERNAL_API=1 to enable cloud API calls.'
+                                : ''}
+                        </p>
+                    )}
+                    {error && <Alert>{error}</Alert>}
+                    {result && (
+                        <div className="inset stack">
+                            <div className="flex gap-2 flex-wrap">
+                                <Tag warn>
+                                    {result.quarantined
+                                        ? 'Quarantined before LLM call'
+                                        : 'api_parity = ' + String(Boolean(result.api_parity))}
+                                </Tag>
+                                {result.model_gap !== undefined && result.model_gap !== null && (
+                                    <Tag warn={result.model_gap > 0}>
+                                        Model gap · {result.model_gap}
+                                    </Tag>
+                                )}
+                                {result.flags.map((f) => (
+                                    <Tag key={f} warn>
+                                        {f.replaceAll('_', ' ')}
+                                    </Tag>
+                                ))}
+                            </div>
+                            {result.models.map((m) => (
+                                <div key={m.id} className="item stack">
+                                    <div className="row">
+                                        <b>
+                                            {m.backend} · {m.provider} · {m.model}
+                                        </b>
+                                        <Tag warn={!m.api_parity}>
+                                            {m.result.score === null
+                                                ? 'Abstain'
+                                                : m.result.score + ' / 5'}
+                                        </Tag>
+                                    </div>
+                                    <p className="hint">
+                                        {m.method} · {m.result.justification}
+                                    </p>
+                                </div>
+                            ))}
+                        </div>
+                    )}
+                </div>
+            )}
+        </section>
+    )
+}
+
 export default function Sandbox({ go }: { go: (i: number) => void }) {
     const [area, setArea] = useState<Area>('idea')
     const [selected, select] = useState(initial)
@@ -126,6 +310,7 @@ export default function Sandbox({ go }: { go: (i: number) => void }) {
                     Reset
                 </button>
             </div>
+            <LiveReaderPanel input={input} />
             <div className="two">
                 <section className="card stack">
                     <h2>Passage roles</h2>

@@ -3,7 +3,8 @@ param(
  [ValidateSet(
   "status","audit","test","verify","live","cohort","prepare","score","clear",
   "calibrate","compare","blend","probe","real-cohort","q7","injection","l5","l6","manifest",
-  "receive","live-blend","trace","queue","calibration-pair","acceptance","acceptance-live","week-check","cards","ai-total"
+  "receive","live-blend","trace","queue","calibration-pair","acceptance","acceptance-live","week-check","cards","ai-total",
+  "web","web-dev","llm-check","score-llm"
  )]
  [string]$Action="status",
  [string]$InputPath,
@@ -12,6 +13,8 @@ param(
  [string]$SpecPath,
  [double]$Tolerance=-1,
  [Nullable[double]]$ModelGap,
+ [ValidateSet("local","api","hybrid")][string]$LlmBackend="api",
+ [ValidateSet("structured","embedding")][string]$LlmMethod="structured",
  [switch]$LiveMode
 )
 $ErrorActionPreference='Stop'
@@ -37,7 +40,7 @@ try{
  $env:WS_QWEN=$null
  $env:WS_MODELS=Join-Path $homeDir "models"
  if(!$OutputPath){$OutputPath=Join-Path $runRoot ($Action+"-"+(Get-Date -Format "yyyyMMdd-HHmmss-fff"))}
- if($Action -in @("prepare","score","clear","calibrate","compare","blend","real-cohort","q7","injection","l6","manifest","trace","queue","receive","live-blend","calibration-pair","acceptance","week-check","cards","ai-total") -and !$InputPath){
+ if($Action -in @("prepare","score","score-llm","clear","calibrate","compare","blend","real-cohort","q7","injection","l6","manifest","trace","queue","receive","live-blend","calibration-pair","acceptance","week-check","cards","ai-total") -and !$InputPath){
   throw "Set -InputPath as described in README.md and Kairos Explanation.md"
  }
  if($Action -in @("calibrate","compare","live-blend","calibration-pair") -and !$Ballots){
@@ -96,6 +99,20 @@ try{
    python src\cli\run_checks.py l6 $InputPath $SpecPath $OutputPath --tolerance $Tolerance
   }
   "manifest"    {python src\cli\run_checks.py manifest $InputPath $OutputPath}
+  "llm-check"   {python -m llm.cli check}
+  "score-llm"   {python -m llm.cli score $InputPath --backend $LlmBackend --method $LlmMethod --output $OutputPath}
+  "web"         {
+   if(!(Test-Path -LiteralPath (Join-Path $homeDir "web\dist\index.html"))){
+    if(!(Test-Path -LiteralPath (Join-Path $homeDir "web\node_modules"))){ npm --prefix web ci }
+    npm --prefix web run build
+   }
+   cargo run --locked --bin server
+  }
+  "web-dev"     {
+   if(!(Test-Path -LiteralPath (Join-Path $homeDir "web\node_modules"))){ npm --prefix web ci }
+   Write-Host "Starting API server on http://127.0.0.1:3001. Run 'npm --prefix web run dev' in a second terminal for Vite HMR."
+   cargo run --locked --bin server
+  }
  }
  if($LASTEXITCODE -ne 0){throw "Kairos action did not complete. Review the message above."}
 } finally {

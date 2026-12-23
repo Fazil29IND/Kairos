@@ -57,6 +57,7 @@ function Materials({ data }: { data: Pilot }) {
                     controls
                     preload="metadata"
                     src="/demo/pitch.wav"
+                    onPlay={() => setError(false)}
                     onTimeUpdate={(e) => seek(e.currentTarget.currentTime)}
                     onError={() => setError(true)}
                 />
@@ -67,7 +68,8 @@ function Materials({ data }: { data: Pilot }) {
                 )}
                 <div>
                     {Object.entries(data.media.audio).map(([id, p]) => {
-                        const [start, end] = p.where.match(/[0-9.]+/g)!.map(Number)
+                        const nums = p.where.match(/[0-9.]+/g)
+                        const [start = 0, end = 0] = nums ? nums.map(Number) : []
                         return (
                             <button
                                 key={id}
@@ -75,9 +77,12 @@ function Materials({ data }: { data: Pilot }) {
                                 aria-current={time >= start && time < end ? 'true' : undefined}
                                 onClick={() => {
                                     if (audio.current) {
+                                        setError(false)
                                         audio.current.currentTime = start
                                         seek(start)
-                                        audio.current.play().catch(() => setError(true))
+                                        audio.current.play().catch((e: DOMException) => {
+                                            if (e?.name !== 'AbortError') setError(true)
+                                        })
                                     }
                                 }}
                             >

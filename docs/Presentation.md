@@ -66,10 +66,28 @@ All paths start with `/api/`. The service returns an `X-Kairos-Event-Status: HOL
 | POST `judge/validate` | Supply the seven-field `record` from the blind form, `ai_pitch` and `gap_limit`. The lock is a UI safeguard. No authentication or ballot storage is provided. |
 | POST `ws8/simulate` | Operations include `normalize`, `blend`, `correlation`, `combine` and `calibrate`. The [input types](../crates/kairos-core/src/aggregation.rs) specify all fields. Full panel operations require complete matrices, and combine checks reasons on each raw gap. |
 
-## Vercel handoff
+## Localhost & Dual-LLM Setup
 
-For a separate copy, run `python -B tools/package_presentation.py --source`. Extract `rehearsal/Kairos-vercel-source.zip` and use the directory containing `vercel.json` as the project root. The package includes only the build inputs. Run tests from the full repository.
+Run directly from a clean GitHub clone with no cloud hosting required. Copy [`.env.example`](../.env.example) to `.env.local` (gitignored) only if enabling live local or cloud API LLM readers.
 
-Use the repository root. [vercel.json](../vercel.json) defines npm installation and build steps, `web/dist`, SPA fallback, headers and a single [Axum entry point](../api/axum.rs). It follows the [Vercel Rust runtime guide](https://vercel.com/docs/functions/runtimes/rust) and [Axum rewrite example](https://github.com/vercel/examples/tree/main/rust/axum). The deck alone allows same-origin embedding. Same-origin API access needs no environment variables. Optional `ALLOWED_ORIGIN` accepts a single HTTPS origin. The build supports replay and deterministic calculations only.
+```sh
+# Linux / macOS
+./scripts/start.sh
 
-Keep the included lockfiles and snapshots when deploying. Publishing just the static output leaves the API unavailable. Project linking, credentials, plan-specific memory and region, licensing and any public release remain with the repository owner. After deploying, verify deep links, the health endpoint, media range responses and the lab flows on the preview URL. The event must stay on HOLD.
+# Windows PowerShell
+.\Kairos.ps1 web
+```
+
+The default mode is **`replay`** (embedded snapshots, zero API keys, zero model downloads, zero external network calls).
+
+| Mode | Configuration in `.env.local` | Notes |
+| --- | --- | --- |
+| **`replay`** *(default)* | None | Pure deterministic replay on `http://127.0.0.1:3001/` |
+| **`local` (L1 — GGUF)** | `WS_MODELS=./models` (+ `requirements-live.txt` + `fetch_models.py`) | Offline `Qwen3-0.6B` + `SmolLM2-360M` full-logit `evidence-roles-v3` |
+| **`local` (L2 — HTTP)** | `LOCAL_LLM_BASE_URL=http://127.0.0.1:11434/v1` and `LOCAL_LLM_MODEL=...` | Loopback-only Ollama, LM Studio, or `llama-server` (redirects disabled) |
+| **`api`** | `KAIROS_ALLOW_EXTERNAL_API=1`, `LLM_PROVIDER` (`openai_compat` \| `gemini` \| `anthropic`), `LLM_MODEL`, and key | Server-side only; keys never leave localhost; stamped `api_parity: false` |
+| **`hybrid`** | Configure both Local (L1 or L2) and Cloud API with `KAIROS_ALLOW_EXTERNAL_API=1` | Runs 1 local + 1 API model side-by-side; stamps `mixed_backend: true` |
+
+From the CLI, inspect configured backends with `.\Kairos.ps1 llm-check` (or `PYTHONPATH=src python -m llm.cli check`) and score a blind bundle into `runs/llm-*` with `.\Kairos.ps1 score-llm -InputPath <bundle.json> -LlmBackend api|local|hybrid`.
+
+> **Security invariants:** Injection screening runs **before** any LLM call (quarantined text never leaves the machine). `/api/llm/*` enforces loopback `Host`/`Origin` checks, disables HTTP redirects, redacts API keys, and keeps `eligible_score: null` and `event_status: "HOLD"`. Cloud API chat models do not expose full-vocabulary logits, so API/hybrid modes are never labeled equivalent to locked Tier 1 GGUF runs.
