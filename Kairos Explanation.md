@@ -281,7 +281,7 @@ Compares **original pre-blend AI scores** against **median blind judge scores** 
 | File | Role |
 |---|---|
 | `README.md` | Modern GitHub front page (badges, architecture, quick start, CLI matrix, governance). |
-| `PROJECT_EXPLANATION.md` | This comprehensive standalone technical reference. |
+| `Kairos Explanation.md` | This comprehensive standalone technical reference. |
 | `Kairos.ps1` | Single Windows PowerShell CLI launcher (29 actions; process-scoped env vars restored on exit; auto-skips `runtime/` if absent). |
 | `pyproject.toml` | Python 3.13 metadata, `live` & `audit` optional extras, and `ruff` configuration excluding Tier 1/2 paths. |
 | `requirements.txt` | 5 pinned core packages for replay & the 86-test suite (`pypdf`, `jsonschema`, `nbclient`, `nbformat`, `ipykernel`). |

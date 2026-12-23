@@ -42,3 +42,12 @@ htmlcov/
 Thumbs.db
 desktop.ini
 .DS_Store
+
+# Presentation builds, dependency caches and local rehearsal captures
+node_modules/
+target/
+.vercel/
+/web/dist/
+/web/test-results/
+/web/playwright-report/
+/rehearsal/

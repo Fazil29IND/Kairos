@@ -13,7 +13,7 @@
 [![Offline Local-First](https://img.shields.io/badge/inference-local%20%26%20offline-1E3A5F?style=flat-square)](#optional-live-inference-setup)
 [![License: Pending](https://img.shields.io/badge/license-pending%20selection-6B7280?style=flat-square)](#license--redistribution)
 
-[**Full Project Explanation**](PROJECT_EXPLANATION.md) · [**One-Page Review Brief (PDF)**](docs/Kairos_Scoring_Review.pdf) · [**Quick Start**](#quick-start) · [**Architecture**](#architecture) · [**CLI Reference**](#cli-reference) · [**Integrity Model**](#three-tier-integrity-model)
+[**Full Project Explanation**](Kairos%20Explanation.md) · [**One-Page Review Brief (PDF)**](docs/Kairos_Scoring_Review.pdf) · [**Quick Start**](#quick-start) · [**Architecture**](#architecture) · [**CLI Reference**](#cli-reference) · [**Integrity Model**](#three-tier-integrity-model)
 
 </div>
 
@@ -27,6 +27,20 @@
 > **Clean-clone ready.** All large model weights (`models/`), vendored Windows wheels (`runtime/`), generated run logs (`runs/`), private specifications, and review bundles are intentionally excluded from Git. Source code, tests, forms, templates, synthetic fixtures, and the cryptographically frozen pilot archive are all included.
 
 ---
+
+## Presentation website
+
+**HOLD · Advisory only.** The eight-chapter [presentation guide](docs/Presentation.md) covers the v1 failure, the synthetic pilot, the v3 cohort, interactive labs and pending release gates. The React interface uses a shared Rust/Axum API. Its embedded snapshots work without Python, model downloads or access to local run folders.
+
+From the repository root with Node.js 24 and stable Rust installed, run
+
+```sh
+npm --prefix web ci
+npm --prefix web run build
+cargo run --locked --bin server
+```
+
+Open [the local explorer](http://127.0.0.1:3001/). Select **Present**, then use the arrow keys to move between chapters and **N** to toggle notes.
 
 ## Verified Review Highlights
 
@@ -44,7 +58,7 @@ Two local quantized language models (`Qwen3-0.6B Q4_0` and `SmolLM2-360M-Instruc
 | Local injection suite (I1–I3) | — | **38 / 38 quarantined** | 24 direct, 10 obfuscated, 4 output-manipulation |
 | Bad inputs & replay load | — | **8 / 8 & 100 / 100** | 1,200 accepted slots in 2.295s (replay only) |
 
-> **Why agreement ≠ accuracy:** The same 30 synthetic projects informed the reader revision and the rerun, and no human judge ballots exist yet. See the [one-page PDF brief](docs/Kairos_Scoring_Review.pdf) and [full technical explanation](PROJECT_EXPLANATION.md) for exact case-by-case evidence and limitations.
+> **Why agreement ≠ accuracy:** The same 30 synthetic projects informed the reader revision and the rerun, and no human judge ballots exist yet. See the [one-page PDF brief](docs/Kairos_Scoring_Review.pdf) and [full technical explanation](Kairos%20Explanation.md) for exact case-by-case evidence and limitations.
 
 ---
 
@@ -145,7 +159,8 @@ Optional full local installation audit (`tools/final_check.py`) additionally req
 | `archive/` | Yes | ~2.4 MB | Immutable frozen pilot, 30-project cohort, and v1 5-vs-1 diagnostics |
 | `data/pilot_fixture/` | Yes | ~1.07 MB | Synthetic school-meal fixture (`deck.pdf`, `pitch.wav`, `references.json`, `scenario.json`) |
 | `docs/Kairos_Scoring_Review.pdf` | Yes | ~0.13 MB | One-page engineering review brief |
-| `README.md`, `PROJECT_EXPLANATION.md` | Yes | <0.1 MB | Sole tracked Markdown documentation |
+| `README.md`, `Kairos Explanation.md`, `docs/Presentation.md` | Yes | <0.1 MB | Project and presentation guides |
+| `web/`, `web-data/`, `api/`, `crates/` | Yes | ~1.6 MB | Presentation source, checked snapshots, media and Rust API |
 | `models/` | **No** (`.gitignore`) | 719.51 MB | 8 pinned Hugging Face weights — fetch via `src/cli/fetch_models.py` |
 | `runtime/` | **No** (`.gitignore`) | 173.59 MB | 14 vendored Windows wheel packages for offline installs |
 | `runs/` | **No** (`.gitignore`) | 107.15 MB | Local execution outputs, verification logs, and historical run copies |
@@ -162,7 +177,7 @@ Optional full local installation audit (`tools/final_check.py`) additionally req
 |---|---|---|---|
 | **Tier 1 — Cryptographically Frozen** | `src/engine/*.py` (9), `src/cli/validate_cohort.py` (1), `archive/{reports,quality,diagnostics}/*` (18), `data/pilot_fixture/*` (4) | `pilot.lock.json`, `quality.lock.json`, `original.lock.json` | **Never modify bytes or line endings.** Enforced by `.gitattributes` (`-text`) and CI. |
 | **Tier 2 — Review-Snapshot Locked** | `src/ws78/*.py` (13), other `src/cli/*.py` (12), `tests/*.py` (12), `forms/*.html` (2), `notebooks/*.ipynb` (4) | Local `runs/final-verification/checksums.json` | Frozen for baseline `v0.1.0-pilot-baseline`; any edit requires cutting a fresh verification snapshot. |
-| **Tier 3 — Mutable Repo Tooling & Docs** | `README.md`, `PROJECT_EXPLANATION.md`, `templates/*.json`, `tools/*.py`, `Kairos.ps1`, `.github/**`, root configs | `tools/check_repo.py` + CI | Safe to update; follow PR & link checks. |
+| **Tier 3 — Mutable Repo Tooling & Docs** | `README.md`, `Kairos Explanation.md`, `templates/*.json`, `tools/*.py`, `Kairos.ps1`, `.github/**`, root configs | `tools/check_repo.py` + CI | Safe to update; follow PR & link checks. |
 
 Verify Tier 1 locks at any time:
 
@@ -231,7 +246,15 @@ The operational `score` and `real-cohort` commands use the revised **`evidence-r
 │   ├── ISSUE_TEMPLATE/                # Bug, scoring-discrepancy & feature YAML forms
 │   └── workflows/tests.yml            # Win + Ubuntu CI: check_repo.py + 86 unit tests
 ├── Kairos.ps1                         # Windows single-entry CLI launcher
-├── PROJECT_EXPLANATION.md             # Full architecture, math, module map & findings
+├── Kairos Explanation.md              # Full architecture, math, module map & findings
+├── Cargo.toml, Cargo.lock             # Rust workspace and locked dependencies
+├── api/axum.rs                        # Vercel function
+├── crates/kairos-core/                # Shared router, deterministic rules and parity tests
+├── src/bin/server.rs                  # Loopback API and production SPA server
+├── web/                               # Vite, React, TypeScript, Tailwind and Playwright
+├── web-data/                          # Five exported synthetic snapshots
+├── vercel.json, .vercelignore         # Deployment configuration and upload filter
+├── docs/Presentation.md               # Rehearsal, reproduction and API guide
 ├── README.md                          # Repository front page (this file)
 ├── pyproject.toml                     # Python 3.13 metadata, extras (live, audit) & ruff config
 ├── requirements.txt                   # Core replay & test dependencies (5 pinned packages)

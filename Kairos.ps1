@@ -38,7 +38,7 @@ try{
  $env:WS_MODELS=Join-Path $homeDir "models"
  if(!$OutputPath){$OutputPath=Join-Path $runRoot ($Action+"-"+(Get-Date -Format "yyyyMMdd-HHmmss-fff"))}
  if($Action -in @("prepare","score","clear","calibrate","compare","blend","real-cohort","q7","injection","l6","manifest","trace","queue","receive","live-blend","calibration-pair","acceptance","week-check","cards","ai-total") -and !$InputPath){
-  throw "Set -InputPath as described in README.md and PROJECT_EXPLANATION.md"
+  throw "Set -InputPath as described in README.md and Kairos Explanation.md"
  }
  if($Action -in @("calibrate","compare","live-blend","calibration-pair") -and !$Ballots){
   throw "Set -Ballots to the ballot folder or the candidate report for comparison"

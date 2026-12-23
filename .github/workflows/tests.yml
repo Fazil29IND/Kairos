@@ -13,6 +13,27 @@ permissions:
   contents: read
 
 jobs:
+  presentation:
+    name: Presentation build and rehearsal
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - run: cargo test --locked
+      - run: cargo build --locked --bin axum --bin server
+      - run: npm --prefix web ci
+      - run: npm --prefix web run build
+      - run: npx playwright install --with-deps chromium
+        working-directory: web
+      - run: npm --prefix web test
+        env:
+          BROWSER_CHANNEL: chromium
+
   verify:
     name: Test & Verify (${{ matrix.os }})
     runs-on: ${{ matrix.os }}

@@ -1,0 +1,152 @@
+.passage {
+    display: grid;
+    grid-template-columns: 55px 1fr;
+    text-align: left;
+    align-items: start;
+    padding: 10px 7px;
+    gap: 12px;
+    width: 100%;
+    font-size: 14px;
+    border-bottom: 1px solid var(--border);
+}
+.passage code,
+.role-field code {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    color: var(--accent);
+    font-size: 12px;
+    font-weight: 600;
+}
+.passage svg {
+    width: 12px;
+}
+button.passage:hover,
+.passage[aria-current] {
+    background: var(--soft);
+}
+.passage[aria-current] {
+    box-shadow: inset 3px 0 var(--accent);
+}
+mark {
+    color: var(--amber);
+    background: var(--honey);
+}
+.heat th,
+.heat td {
+    text-align: center;
+    border: 2px solid var(--paper);
+    text-transform: capitalize;
+    padding: 9px;
+}
+.heat td {
+    font: 13px var(--mono);
+}
+.role-field {
+    grid-template-columns: 1fr 142px;
+    align-items: center;
+    gap: 14px;
+}
+.chain {
+    display: grid;
+    grid-template-columns: repeat(8, 1fr);
+    gap: 6px;
+}
+.chain button {
+    border-radius: 7px;
+    background: var(--soft);
+    color: var(--accent);
+    font: 13px var(--mono);
+    padding: 6px 0;
+}
+.chain button[aria-pressed='true'],
+.chain button:hover {
+    background: var(--accent);
+    color: var(--paper);
+}
+.team-drawer {
+    position: fixed;
+    inset: 0 0 0 auto;
+    margin: 0;
+    max-height: none;
+    height: 100dvh;
+    width: min(480px, 96vw);
+    background: var(--paper);
+    color: var(--ink);
+    padding: 30px;
+}
+.team-drawer::backdrop {
+    background: #07131e66;
+}
+.cohort td {
+    white-space: nowrap;
+}
+.rating {
+    display: flex;
+    gap: 9px;
+    margin-top: 10px;
+}
+.rating label {
+    flex: 1;
+    position: relative;
+    cursor: pointer;
+}
+.rating input {
+    position: absolute;
+    opacity: 0;
+}
+.rating span {
+    padding: 8px 0;
+    border-radius: 9px;
+    background: var(--canvas);
+    border: 1px solid var(--border);
+    font-size: 16px;
+    text-align: center;
+}
+.rating input:checked + span {
+    background: var(--accent);
+    color: var(--paper);
+}
+.rating input:focus-visible + span {
+    outline: 3px solid #409dcc;
+}
+.math td,
+.math th {
+    padding: 6px;
+    font-size: 13px;
+}
+.math input {
+    padding: 8px 6px;
+}
+.math input::-webkit-inner-spin-button {
+    appearance: none;
+}
+@media (max-width: 560px) {
+    .role-field {
+        grid-template-columns: 1fr;
+        gap: 6px;
+    }
+    .chain {
+        grid-template-columns: repeat(6, 1fr);
+    }
+    .math th,
+    .math td {
+        padding: 4px 2px;
+        font-size: 12px;
+    }
+    .math input {
+        padding: 6px 3px;
+    }
+}
+.metrics .sd {
+    font: 500 10px var(--mono);
+    letter-spacing: -0.02em;
+    margin-left: 8px;
+    color: var(--accent);
+    white-space: nowrap;
+}
+@media (max-width: 1350px) {
+    .metrics .sd {
+        display: none;
+    }
+}

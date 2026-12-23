@@ -1,0 +1,22 @@
+[workspace]
+members = ["crates/kairos-core"]
+resolver = "3"
+default-members = [".", "crates/kairos-core"]
+
+[package]
+name = "kairos-presentation"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[dependencies]
+kairos-core = { path = "crates/kairos-core" }
+axum = "0.8"
+tower = "0.5"
+tokio = { version = "1", features = ["macros", "net", "rt-multi-thread"] }
+tower-http = { version = "0.6", features = ["fs", "set-header"] }
+vercel_runtime = { version = "2", features = ["axum"] }
+
+[[bin]]
+name = "axum"
+path = "api/axum.rs"
