@@ -1,0 +1,20 @@
+{
+  "schema_version": "kairos-buzzwords-v1",
+  "note": "Organizer-editable hype terms used ONLY by opt-in shadow_v4 reader (never alters frozen Tier 1 evaluator.py).",
+  "terms": [
+    "AI",
+    "artificial intelligence",
+    "blockchain",
+    "LLM",
+    "large language model",
+    "GenAI",
+    "generative AI",
+    "agentic",
+    "RAG",
+    "quantum",
+    "Web3",
+    "crypto",
+    "metaverse",
+    "autonomous agents"
+  ]
+}

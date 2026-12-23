@@ -1,9 +1,12 @@
-# Uncomment and replace <github-username> with your exact GitHub handle once published.
-# Default repository owner:
-# * @<github-username>
-#
-# Tier 1 cryptographically frozen baseline (never modify bytes):
-# /src/engine/               @<github-username>
-# /src/cli/validate_cohort.py @<github-username>
-# /archive/                  @<github-username>
-# /data/pilot_fixture/       @<github-username>
+# Repository owner
+* @Fazil29IND
+
+# Tier 1 cryptographically frozen baseline (never modify bytes)
+/src/engine/                @Fazil29IND
+/src/cli/validate_cohort.py @Fazil29IND
+/archive/                   @Fazil29IND
+/data/pilot_fixture/        @Fazil29IND
+
+# Tier 2 snapshot-locked files & shared cross-language contracts
+/src/ws78/                  @Fazil29IND
+/contracts/                 @Fazil29IND

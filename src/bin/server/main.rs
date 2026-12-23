@@ -107,9 +107,13 @@ async fn shutdown_signal() {
 
 #[tokio::main]
 async fn main() -> std::io::Result<()> {
-    // Use ring so builds need no OpenSSL (Linux) or perl/CMake aws-lc-rs setup (Windows MSVC).
-    #[allow(deprecated)]
-    let _ = rustls::crypto::ring::default_provider().install_default();
+    #[cfg(feature = "tls-ring")]
+    {
+        // Use ring so default Windows MSVC builds need no perl/CMake aws-lc-rs setup.
+        // Build with `--no-default-features --features tls-aws-lc` for post-quantum TLS.
+        #[allow(deprecated)]
+        let _ = rustls::crypto::ring::default_provider().install_default();
+    }
     let exe_root = std::env::current_exe()?
         .parent()
         .map(PathBuf::from)

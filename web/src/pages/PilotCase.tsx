@@ -7,6 +7,7 @@ function Materials({ data }: { data: Pilot }) {
     const audio = useRef<HTMLAudioElement>(null)
     const [time, seek] = useState(-1)
     const [view, setView] = useState<'Lines' | 'PDF'>('Lines')
+    const [pdfError, setPdfError] = useState(false)
     const [error, setError] = useState(false)
     return (
         <div className="two">
@@ -17,15 +18,42 @@ function Materials({ data }: { data: Pilot }) {
                         label="Preview"
                         items={['Lines', 'PDF'] as const}
                         value={view}
-                        onChange={setView}
+                        onChange={(next) => {
+                            setView(next)
+                            setPdfError(false)
+                        }}
                     />
                 </div>
                 {view === 'PDF' ? (
-                    <iframe
-                        title="Team 001 pilot deck"
-                        src="/demo/deck.pdf"
-                        className="w-full h-[480px]"
-                    />
+                    pdfError ? (
+                        <div className="inset stack">
+                            <p>
+                                Inline PDF preview is unavailable in this browser. Open the deck
+                                directly or switch back to extracted lines.
+                            </p>
+                            <a
+                                className="btn self-start"
+                                href="/demo/deck.pdf"
+                                target="_blank"
+                                rel="noreferrer"
+                            >
+                                Open PDF <ArrowUpRight />
+                            </a>
+                        </div>
+                    ) : (
+                        <>
+                            <iframe
+                                title="Team 001 pilot deck"
+                                src="/demo/deck.pdf"
+                                className="w-full h-[480px]"
+                                onError={() => setPdfError(true)}
+                            />
+                            <p className="hint md:hidden">
+                                On mobile browsers, use Open PDF below if the inline viewer appears
+                                blank.
+                            </p>
+                        </>
+                    )
                 ) : (
                     <div>
                         {Object.entries(data.media.deck).map(([id, p]) => (

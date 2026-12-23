@@ -44,6 +44,8 @@ jobs:
       - run: cargo test --locked
       - run: cargo clippy --workspace --all-targets --locked -- -D warnings
       - run: cargo build --locked --bin server
+      - name: Verify post-quantum TLS feature compiles on Linux
+        run: cargo check --locked --no-default-features --features tls-aws-lc --bin server
       - run: npm --prefix web ci
       - run: npm --prefix web run build
       - run: npm --prefix web run typecheck:tests
@@ -84,7 +86,10 @@ jobs:
         env:
           PYTHONDONTWRITEBYTECODE: '1'
           PYTHONUTF8: '1'
-        run: python -B tools/check_repo.py
+        run: |
+          python -B tools/check_repo.py
+          python -B tools/check_contracts.py
+          python -B tools/doctor.py
 
       - name: Run unit test suite (Tier 1/2 + mocked dual-LLM tests)
         env:

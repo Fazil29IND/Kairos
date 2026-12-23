@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { Suspense, lazy, useEffect, useRef, useState } from 'react'
 import {
     ArrowUpRight,
     BookOpen,
@@ -22,13 +22,13 @@ import {
     X,
 } from 'lucide-react'
 import Overview from './pages/Overview'
-import Evolution from './pages/Evolution'
-import PilotCase from './pages/PilotCase'
-import Sandbox from './pages/Sandbox'
-import Security from './pages/Security'
-import CohortPage from './pages/Cohort'
-import JudgeLab from './pages/JudgeLab'
-import Verification from './pages/Verification'
+const Evolution = lazy(() => import('./pages/Evolution'))
+const PilotCase = lazy(() => import('./pages/PilotCase'))
+const Sandbox = lazy(() => import('./pages/Sandbox'))
+const Security = lazy(() => import('./pages/Security'))
+const CohortPage = lazy(() => import('./pages/Cohort'))
+const JudgeLab = lazy(() => import('./pages/JudgeLab'))
+const Verification = lazy(() => import('./pages/Verification'))
 
 const pages = [
     {
@@ -289,7 +289,9 @@ export default function App() {
                 </header>
                 <main ref={main} id="content" tabIndex={-1}>
                     {page ? (
-                        <page.view go={go} />
+                        <Suspense fallback={<div className="card">Loading chapter…</div>}>
+                            <page.view go={go} />
+                        </Suspense>
                     ) : (
                         <div className="card">
                             <h1>Page unavailable</h1>

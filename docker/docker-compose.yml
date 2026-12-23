@@ -1,0 +1,27 @@
+# Optional localhost profiles:
+#   docker compose -f docker/docker-compose.yml --profile replay up --build
+#   docker compose -f docker/docker-compose.yml --profile ollama up --build
+services:
+  kairos:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    profiles: ["replay", "ollama"]
+    ports:
+      - "127.0.0.1:3001:3001"
+    environment:
+      KAIROS_HOST: "0.0.0.0"
+      KAIROS_PORT: "3001"
+      KAIROS_LLM_MODE: "replay"
+      KAIROS_ALLOW_EXTERNAL_API: "0"
+
+  ollama:
+    image: ollama/ollama:latest
+    profiles: ["ollama"]
+    ports:
+      - "127.0.0.1:11434:11434"
+    volumes:
+      - ollama-data:/root/.ollama
+
+volumes:
+  ollama-data:
